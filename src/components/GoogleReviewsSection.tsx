@@ -101,7 +101,7 @@ const StaticReviewsAndOutletButtons: React.FC = () => {
         {STATIC_GOOGLE_REVIEWS.map((rev) => (
           <article
             key={rev.id}
-            className="flex h-full flex-col justify-between rounded-2xl border-2 border-[#FFC700] bg-white p-5 shadow-xs"
+            className="flex h-full flex-col justify-between rounded-2xl border border-[#EAD6BA] bg-[#FFFDF9] p-5 shadow-[0_6px_18px_rgba(78,35,11,0.05)]"
           >
             <div>
               <div className="flex items-center justify-between gap-2">
@@ -114,24 +114,24 @@ const StaticReviewsAndOutletButtons: React.FC = () => {
                       key={i}
                       className={`h-3.5 w-3.5 ${
                         i < rev.rating
-                          ? 'fill-[#FFC700] text-[#FFC700]'
-                          : 'fill-slate-200 text-slate-200'
+                          ? 'fill-[#F59E0B] text-[#F59E0B]'
+                          : 'fill-[#EAD6BA] text-[#EAD6BA]'
                       }`}
                       aria-hidden="true"
                     />
                   ))}
                 </div>
-                <span className="text-[11px] font-semibold text-slate-400">
+                <span className="text-[11px] font-semibold text-[#8A5A3C]">
                   {rev.timeAgo}
                 </span>
               </div>
 
-              <p className="mt-2.5 text-sm leading-relaxed text-[#0B1B3B]">
+              <p className="mt-2.5 text-sm leading-relaxed text-[#4E230B]">
                 &ldquo;{rev.text}&rdquo;
               </p>
             </div>
 
-            <div className="mt-4 flex items-center justify-between gap-2 border-t border-slate-100 pt-3">
+            <div className="mt-4 flex items-center justify-between gap-2 border-t border-[#F4E3CC] pt-3">
               <div className="flex items-center gap-2.5 min-w-0">
                 <span
                   style={{ backgroundColor: rev.avatarBg }}
@@ -140,17 +140,17 @@ const StaticReviewsAndOutletButtons: React.FC = () => {
                   {rev.author.slice(0, 1).toUpperCase()}
                 </span>
                 <div className="min-w-0">
-                  <span className="block truncate text-xs font-bold text-[#0B1B3B]">
+                  <span className="block truncate text-xs font-bold text-[#4E230B]">
                     {rev.author}
                   </span>
-                  <span className="block truncate text-[11px] font-medium text-slate-500">
+                  <span className="block truncate text-[11px] font-medium text-[#7C5438]">
                     {rev.meta}
                   </span>
                 </div>
               </div>
 
               {rev.outletTag && (
-                <span className="shrink-0 rounded-full bg-blue-50 px-2.5 py-0.5 text-[10px] font-bold text-[#1A66FF]">
+                <span className="shrink-0 rounded-full bg-[#EFF6FF] px-2.5 py-0.5 text-[10px] font-bold text-[#1A66FF]">
                   {rev.outletTag}
                 </span>
               )}
@@ -160,17 +160,17 @@ const StaticReviewsAndOutletButtons: React.FC = () => {
       </div>
 
       {/* Redirect Buttons to Google Reviews Section for Each of the 4 Outlets */}
-      <div className="rounded-3xl border-2 border-[#0B1B3B] bg-white p-5 shadow-[0_4px_0_#0B1B3B]">
+      <div className="rounded-3xl border border-[#EAD6BA] bg-[#FFFDF9] p-5 shadow-[0_8px_24px_rgba(78,35,11,0.06)]">
         <div className="mb-3.5 flex flex-wrap items-center justify-between gap-2">
           <div>
             <span className="font-mono text-[11px] font-bold uppercase tracking-widest text-[#1A66FF]">
               Read All &amp; Leave a Review
             </span>
-            <h3 className="font-[Fredoka] text-lg font-bold text-[#0B1B3B]">
+            <h3 className="font-[Fredoka] text-lg font-bold text-[#4E230B]">
               Open Google Reviews by Outlet
             </h3>
           </div>
-          <span className="text-xs font-semibold text-slate-500">
+          <span className="text-xs font-semibold text-[#7C5438]">
             Opens directly on Google Maps
           </span>
         </div>
@@ -184,23 +184,23 @@ const StaticReviewsAndOutletButtons: React.FC = () => {
               )}`}
               target="_blank"
               rel="noreferrer"
-              className="btn-tactile flex flex-col justify-between rounded-2xl border-2 border-[#0B1B3B]/15 bg-gradient-to-b from-[#FFFDF5] to-[#FFF5CF] p-3.5 hover:border-[#1A66FF] hover:shadow-sm transition"
+              className="btn-tactile flex flex-col justify-between rounded-2xl border border-[#EAD6BA] bg-gradient-to-b from-[#FFFDF9] to-[#FFF4E0] p-3.5 hover:border-[#1A66FF] hover:shadow-sm transition"
             >
               <div>
                 <div className="flex items-center justify-between gap-1.5">
                   <span className="inline-flex items-center gap-1 text-[10px] font-extrabold uppercase tracking-wider text-[#1A66FF]">
-                    <MapPin className="h-3 w-3 text-[#FF3B5C]" aria-hidden="true" />
+                    <MapPin className="h-3 w-3 text-[#F59E0B]" aria-hidden="true" />
                     {outlet.tag}
                   </span>
-                  <ExternalLink className="h-3.5 w-3.5 text-[#0B1B3B]/60" aria-hidden="true" />
+                  <ExternalLink className="h-3.5 w-3.5 text-[#7C5438]" aria-hidden="true" />
                 </div>
-                <p className="mt-1 font-[Fredoka] text-sm font-bold text-[#0B1B3B]">
+                <p className="mt-1 font-[Fredoka] text-sm font-bold text-[#4E230B]">
                   {outlet.name}
                 </p>
               </div>
 
-              <span className="mt-3 inline-flex items-center justify-center rounded-xl border-2 border-[#0B1B3B] bg-[#FFC700] px-3 py-1.5 text-xs font-extrabold text-[#0B1B3B] shadow-[0_2px_0_#0B1B3B]">
-                View Google Reviews →
+              <span className="mt-3 inline-flex items-center justify-center rounded-full bg-[#1A66FF] px-3 py-1.5 text-xs font-extrabold text-white shadow-xs">
+                View Google Reviews &rarr;
               </span>
             </a>
           ))}
@@ -461,7 +461,7 @@ export const GoogleReviewsSection: React.FC = () => {
           <span className="font-mono text-[11px] font-bold uppercase tracking-widest text-[#1A66FF]">
             Verified Customer Feedback
           </span>
-          <h2 id="guest-wall-heading" className="font-[Fredoka] text-2xl font-bold text-[#0B1B3B]">
+          <h2 id="guest-wall-heading" className="font-[Fredoka] text-2xl font-bold text-[#4E230B]">
             Real Google Reviews
           </h2>
         </div>
@@ -477,8 +477,8 @@ export const GoogleReviewsSection: React.FC = () => {
                   onClick={() => setSelectedOutletId(outlet.id)}
                   className={`cursor-pointer rounded-full px-3.5 py-1.5 text-xs font-bold transition ${
                     active
-                      ? 'border-2 border-[#0B1B3B] bg-[#FFC700] text-[#0B1B3B] shadow-[0_2px_0_#0B1B3B]'
-                      : 'border border-slate-200 bg-white text-slate-600 hover:border-[#1A66FF]/50 hover:text-[#0B1B3B]'
+                      ? 'bg-[#1A66FF] text-white shadow-sm'
+                      : 'border border-[#EAD6BA] bg-[#FFFDF9] text-[#6B3A1F] hover:border-[#1A66FF]/50 hover:text-[#4E230B]'
                   }`}
                 >
                   {outlet.name.replace(' Outlet', '')}

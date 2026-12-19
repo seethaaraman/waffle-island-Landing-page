@@ -1,6 +1,17 @@
 import React, { useState } from 'react';
-import { Camera, Flame, Heart, Megaphone, MessageCircle, Trophy } from 'lucide-react';
+import {
+  Flame,
+  Heart,
+  Leaf,
+  Megaphone,
+  MessageCircle,
+  Star,
+  Store,
+  Trophy,
+  Users,
+} from 'lucide-react';
 import { GoogleReviewsSection } from '../GoogleReviewsSection';
+import { InstagramIcon } from '../InstagramIcon';
 import type { PageId } from '../SiteHeader';
 import { INSTAGRAM_POSTS } from '../../data/waffleData';
 
@@ -11,7 +22,7 @@ interface Page5CommunityProps {
 const FAN_LEADERBOARD = [
   { rank: '01', name: 'Double Delight (Waffle & Mini Pancakes)', tag: 'Counter #1' },
   { rank: '02', name: 'Wow Nutella Signature Waffle', tag: 'Signature Pick' },
-  { rank: '03', name: 'Belgian Chocolate Thickshake', tag: 'Top Beverage' },
+  { rank: '03', name: 'Lotus Biscoff Waffle Sundae', tag: 'Top Sundae' },
 ];
 
 const POLL_STORAGE_KEY = 'wi_dessert_poll_v1';
@@ -76,26 +87,56 @@ export const Page5Community: React.FC<Page5CommunityProps> = ({ onNavigate }) =>
   };
 
   return (
-    <div className="mx-auto w-full max-w-[1480px] px-5 pt-7 pb-8 sm:px-8 lg:px-12">
+    <div className="mx-auto w-full max-w-[1440px] px-5 pt-7 pb-8 sm:px-8 lg:px-12">
       {/* Compact Header */}
       <header className="text-center max-w-2xl mx-auto">
-        <div className="in-fade inline-flex items-center gap-2 rounded-full border-2 border-[#0B1B3B] bg-white px-3.5 py-1 text-xs font-bold text-[#FF3B5C] shadow-[0_2px_0_#0B1B3B]">
-          <Megaphone className="h-3.5 w-3.5" aria-hidden="true" />
-          ISLAND COMMUNITY • REVIEWS &amp; HIGHLIGHTS
+        <div className="in-fade inline-flex items-center gap-2 rounded-full border border-[#EAD6BA] bg-[#FFFDF9] px-4 py-1 text-xs font-bold text-[#1A66FF] shadow-xs">
+          <Megaphone className="h-3.5 w-3.5 text-[#F59E0B]" aria-hidden="true" />
+          ISLAND COMMUNITY &bull; REVIEWS &amp; HIGHLIGHTS
         </div>
 
-        <h1 className="in-blur mt-3 font-[Fredoka] text-[clamp(2rem,4.2vw,3.1rem)] leading-[1.04] font-bold tracking-tight text-[#0B1B3B]">
-          ISLAND MOMENTS &amp;{' '}
-          <span className="text-[#1A66FF]">COMMUNITY</span>
+        <h1 className="in-blur mt-3 font-[Fredoka] text-[clamp(2rem,4.2vw,3.1rem)] leading-[1.06] font-bold tracking-tight text-[#4E230B]">
+          Island Moments &amp;{' '}
+          <span className="font-script text-[#1A66FF]">Community</span>
         </h1>
 
-        <p className="in-fade mt-2 text-sm font-semibold text-[#0B1B3B]/80 sm:text-base">
-          Vote for your favorite dessert style, read real Google reviews from our Puducherry counters, and browse @waffleislandpdy highlights.
+        <p className="in-fade mt-2 text-sm font-semibold text-[#6B3A1F]/90 sm:text-base">
+          Vote for your favorite dessert style, read real Google reviews from our Pondicherry counters, and browse @waffleislandpdy highlights.
         </p>
       </header>
 
-      {/* Editorial Split Band (No Outer Card Boxes or Nested Pills) */}
-      <div className="mt-10 grid grid-cols-1 gap-10 border-y border-slate-200/90 py-8 lg:grid-cols-12 lg:gap-0 lg:divide-x lg:divide-slate-200/90">
+      {/* Community Highlights Bar */}
+      <div className="mt-6 grid grid-cols-2 gap-3 sm:grid-cols-4">
+        {[
+          { icon: Star, value: '4.8 / 5.0', label: 'Google Maps Rating', color: 'text-[#F59E0B]' },
+          { icon: Users, value: '2,389+', label: '@waffleislandpdy Foodies', color: 'text-[#1A66FF]' },
+          { icon: Leaf, value: '100% Veg', label: 'Pure Veg Kitchen', color: 'text-[#1A66FF]' },
+          { icon: Store, value: '4 Counters', label: 'Across Pondicherry', color: 'text-[#0EA5E9]' },
+        ].map((stat) => {
+          const Icon = stat.icon;
+          return (
+            <div
+              key={stat.label}
+              className="flex items-center gap-3 rounded-2xl border border-[#EAD6BA] bg-[#FFFDF9] px-4 py-3 shadow-xs"
+            >
+              <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-[#FFF5E6]">
+                <Icon className={`h-4 w-4 ${stat.color}`} aria-hidden="true" />
+              </span>
+              <div className="min-w-0">
+                <strong className="block font-[Fredoka] text-sm font-bold text-[#4E230B] truncate">
+                  {stat.value}
+                </strong>
+                <span className="block text-[11px] font-medium text-[#7C5438] truncate">
+                  {stat.label}
+                </span>
+              </div>
+            </div>
+          );
+        })}
+      </div>
+
+      {/* Editorial Split Band inside Warm Cream Container */}
+      <div className="mt-6 grid grid-cols-1 gap-10 rounded-[2rem] border border-[#EAD6BA] bg-[#FFFDF9] p-6 shadow-[0_10px_28px_rgba(78,35,11,0.05)] sm:p-8 lg:grid-cols-12 lg:gap-0 lg:divide-x lg:divide-[#EAD6BA]">
         {/* Left: Open Head-to-Head Dessert Poll */}
         <section
           aria-labelledby="showdown-heading"
@@ -103,8 +144,8 @@ export const Page5Community: React.FC<Page5CommunityProps> = ({ onNavigate }) =>
         >
           <div className="flex flex-wrap items-center justify-between gap-2">
             <div className="flex items-center gap-2.5">
-              <Trophy className="h-5 w-5 text-[#FFC700]" aria-hidden="true" />
-              <h2 id="showdown-heading" className="font-[Fredoka] text-xl font-bold text-[#0B1B3B] sm:text-2xl">
+              <Trophy className="h-5 w-5 text-[#F59E0B]" aria-hidden="true" />
+              <h2 id="showdown-heading" className="font-[Fredoka] text-xl font-bold text-[#4E230B] sm:text-2xl">
                 Waffle vs Mini Pancakes
               </h2>
             </div>
@@ -119,18 +160,18 @@ export const Page5Community: React.FC<Page5CommunityProps> = ({ onNavigate }) =>
 
           <div className="mt-6 grid grid-cols-1 items-center gap-6 sm:grid-cols-11">
             {/* Team Waffle */}
-            <div className="sm:col-span-5 flex items-center justify-between gap-4">
-              <div className="flex items-center gap-3.5">
+            <div className="sm:col-span-5 flex items-center justify-between gap-4 rounded-2xl bg-[#FFF8EE] p-3.5 border border-[#EAD6BA]/70">
+              <div className="flex items-center gap-3">
                 <img
-                  src="/assets/cutout-hero.png"
+                  src="/assets/menu/waffle-20261219T182010Z-1-001/waffle/8.jpg"
                   alt="Team Waffle"
-                  className="h-16 w-16 object-contain"
+                  className="h-14 w-14 rounded-xl object-cover"
                 />
                 <div>
-                  <span className="block text-xs font-bold uppercase tracking-wide text-slate-500">
+                  <span className="block text-[11px] font-bold uppercase tracking-wide text-[#7C5438]">
                     Team Waffle
                   </span>
-                  <span className="font-[Fredoka] text-3xl font-extrabold text-[#1A66FF] tabular-nums">
+                  <span className="font-[Fredoka] text-2xl font-extrabold text-[#1A66FF] tabular-nums">
                     {totalVotes > 0 ? `${wafflePct}%` : '—'}
                   </span>
                 </div>
@@ -142,9 +183,9 @@ export const Page5Community: React.FC<Page5CommunityProps> = ({ onNavigate }) =>
                 aria-pressed={userVote === 'waffle'}
                 className={`rounded-full px-4 py-2 text-xs font-bold transition ${
                   userVote === 'waffle'
-                    ? 'bg-[#0B1B3B] text-[#FFC700] cursor-default'
+                    ? 'bg-[#4E230B] text-[#FDE68A] cursor-default'
                     : userVote !== null
-                      ? 'bg-slate-100 text-slate-400 cursor-not-allowed'
+                      ? 'bg-[#F4E3CC]/60 text-[#9C765A] cursor-not-allowed'
                       : 'btn-tactile bg-[#1A66FF] text-white cursor-pointer shadow-xs'
                 }`}
               >
@@ -153,24 +194,24 @@ export const Page5Community: React.FC<Page5CommunityProps> = ({ onNavigate }) =>
             </div>
 
             <div className="sm:col-span-1 flex justify-center">
-              <span className="font-mono text-xs font-bold tracking-widest text-slate-400">
+              <span className="font-mono text-xs font-bold tracking-widest text-[#9C765A]">
                 VS
               </span>
             </div>
 
             {/* Team Mini Pancake */}
-            <div className="sm:col-span-5 flex items-center justify-between gap-4">
-              <div className="flex items-center gap-3.5">
+            <div className="sm:col-span-5 flex items-center justify-between gap-4 rounded-2xl bg-[#FFF8EE] p-3.5 border border-[#EAD6BA]/70">
+              <div className="flex items-center gap-3">
                 <img
-                  src="/assets/cutout-snow.png"
+                  src="/assets/menu/Pancakes-20261219T181908Z-1-001/Pancakes/1.jpg"
                   alt="Team Mini Pancake"
-                  className="h-16 w-16 object-contain"
+                  className="h-14 w-14 rounded-xl object-cover"
                 />
                 <div>
-                  <span className="block text-xs font-bold uppercase tracking-wide text-slate-500">
+                  <span className="block text-[11px] font-bold uppercase tracking-wide text-[#7C5438]">
                     Mini Pancake
                   </span>
-                  <span className="font-[Fredoka] text-3xl font-extrabold text-[#D97706] tabular-nums">
+                  <span className="font-[Fredoka] text-2xl font-extrabold text-[#D97706] tabular-nums">
                     {totalVotes > 0 ? `${pancakePct}%` : '—'}
                   </span>
                 </div>
@@ -182,10 +223,10 @@ export const Page5Community: React.FC<Page5CommunityProps> = ({ onNavigate }) =>
                 aria-pressed={userVote === 'pancake'}
                 className={`rounded-full px-4 py-2 text-xs font-bold transition ${
                   userVote === 'pancake'
-                    ? 'bg-[#0B1B3B] text-[#FFC700] cursor-default'
+                    ? 'bg-[#4E230B] text-[#FDE68A] cursor-default'
                     : userVote !== null
-                      ? 'bg-slate-100 text-slate-400 cursor-not-allowed'
-                      : 'btn-tactile bg-[#FFC700] text-[#0B1B3B] cursor-pointer shadow-xs'
+                      ? 'bg-[#F4E3CC]/60 text-[#9C765A] cursor-not-allowed'
+                      : 'btn-tactile bg-gradient-to-r from-[#FBBF24] to-[#F59E0B] text-white cursor-pointer shadow-xs'
                 }`}
               >
                 {userVote === 'pancake' ? 'Voted ✓' : userVote !== null ? 'Locked' : 'Vote'}
@@ -194,45 +235,45 @@ export const Page5Community: React.FC<Page5CommunityProps> = ({ onNavigate }) =>
           </div>
 
           <div className="mt-6">
-            <div className="h-2 w-full overflow-hidden rounded-full bg-slate-100 flex">
+            <div className="h-2.5 w-full overflow-hidden rounded-full bg-[#F4E3CC] flex">
               <div className="h-full bg-[#1A66FF] transition-all duration-500" style={{ width: `${wafflePct}%` }} />
-              <div className="h-full bg-[#FFC700] transition-all duration-500" style={{ width: `${pancakePct}%` }} />
+              <div className="h-full bg-[#F59E0B] transition-all duration-500" style={{ width: `${pancakePct}%` }} />
             </div>
-            <div className="mt-2 flex justify-between font-mono text-[10px] font-bold text-slate-400">
+            <div className="mt-2 flex justify-between font-mono text-[10px] font-bold text-[#8A5A3C]">
               <span>TEAM WAFFLE ({totalVotes > 0 ? `${wafflePct}%` : '0'})</span>
               <span>TEAM MINI PANCAKE ({totalVotes > 0 ? `${pancakePct}%` : '0'})</span>
             </div>
           </div>
         </section>
 
-        {/* Right: Editorial Numbered Top Cravings List (Hairline Dividers Only) */}
+        {/* Right: Editorial Numbered Top Cravings List */}
         <aside className="lg:col-span-5 flex flex-col justify-between lg:pl-12">
           <div>
             <div className="flex items-center justify-between">
               <span className="inline-flex items-center gap-1.5 font-mono text-[11px] font-bold uppercase tracking-wider text-[#1A66FF]">
-                <Flame className="h-3.5 w-3.5 text-[#FF3B5C]" aria-hidden="true" />
+                <Flame className="h-3.5 w-3.5 text-[#F59E0B]" aria-hidden="true" />
                 This Week&apos;s Top Cravings
               </span>
-              <span className="font-mono text-[11px] font-bold uppercase tracking-wider text-slate-400">
-                Puducherry Picks
+              <span className="font-mono text-[11px] font-bold uppercase tracking-wider text-[#8A5A3C]">
+                Pondicherry Picks
               </span>
             </div>
 
-            <ul className="mt-4 divide-y divide-slate-200/80">
+            <ul className="mt-4 divide-y divide-[#EAD6BA]/80">
               {FAN_LEADERBOARD.map((entry) => (
                 <li
                   key={entry.rank}
                   className="flex items-center justify-between gap-4 py-3.5"
                 >
                   <div className="flex items-baseline gap-4 min-w-0">
-                    <span className="font-mono text-xs font-bold text-slate-400 shrink-0">
+                    <span className="font-mono text-xs font-bold text-[#8A5A3C] shrink-0">
                       {entry.rank}
                     </span>
-                    <span className="font-[Fredoka] text-base font-bold text-[#0B1B3B] truncate">
+                    <span className="font-[Fredoka] text-base font-bold text-[#4E230B] truncate">
                       {entry.name}
                     </span>
                   </div>
-                  <span className="shrink-0 font-mono text-[11px] font-semibold text-[#1A66FF]">
+                  <span className="shrink-0 rounded-full bg-[#EFF6FF] px-2.5 py-0.5 font-mono text-[10.5px] font-bold text-[#1A66FF]">
                     {entry.tag}
                   </span>
                 </li>
@@ -241,15 +282,15 @@ export const Page5Community: React.FC<Page5CommunityProps> = ({ onNavigate }) =>
           </div>
 
           <div className="mt-4 flex items-center justify-between gap-3 pt-2">
-            <span className="text-xs font-medium text-slate-500">
-              Want to craft your own contender?
+            <span className="text-xs font-medium text-[#7C5438]">
+              Craving one of these favourites?
             </span>
             <button
               type="button"
-              onClick={() => onNavigate('craft')}
+              onClick={() => onNavigate('menu')}
               className="shrink-0 text-xs font-extrabold text-[#1A66FF] hover:underline cursor-pointer"
             >
-              Craft Waffle →
+              Explore Full Menu &rarr;
             </button>
           </div>
         </aside>
@@ -262,10 +303,10 @@ export const Page5Community: React.FC<Page5CommunityProps> = ({ onNavigate }) =>
       <section aria-labelledby="insta-heading" className="mt-8">
         <div className="mb-4 flex flex-wrap items-center justify-between gap-2">
           <div>
-            <span className="font-mono text-[11px] font-bold uppercase tracking-widest text-[#FF3B5C]">
+            <span className="font-mono text-[11px] font-bold uppercase tracking-widest text-[#1A66FF]">
               @waffleislandpdy
             </span>
-            <h2 id="insta-heading" className="font-[Fredoka] text-2xl font-bold text-[#0B1B3B]">
+            <h2 id="insta-heading" className="font-[Fredoka] text-2xl font-bold text-[#4E230B]">
               Instagram Highlights &amp; Festivals
             </h2>
           </div>
@@ -273,9 +314,9 @@ export const Page5Community: React.FC<Page5CommunityProps> = ({ onNavigate }) =>
             href="https://instagram.com/waffleislandpdy"
             target="_blank"
             rel="noreferrer"
-            className="btn-tactile inline-flex items-center gap-1.5 rounded-full bg-[#1A66FF] px-4 py-2 text-xs font-bold text-white border-2 border-[#0B1B3B] shadow-[0_2px_0_#0B1B3B]"
+            className="btn-tactile inline-flex items-center gap-1.5 rounded-full bg-[#1A66FF] px-4 py-2 text-xs font-bold text-white shadow-sm"
           >
-            <Camera className="h-3.5 w-3.5" aria-hidden="true" />
+            <InstagramIcon className="h-3.5 w-3.5" />
             Follow @waffleislandpdy
           </a>
         </div>
@@ -286,44 +327,53 @@ export const Page5Community: React.FC<Page5CommunityProps> = ({ onNavigate }) =>
             return (
               <article
                 key={post.id}
-                className="flex h-full flex-col justify-between rounded-2xl border border-slate-200 bg-white p-2.5 shadow-xs hover:border-[#1A66FF]/50 transition-colors"
+                className="group flex h-full flex-col justify-between rounded-2xl border border-[#EAD6BA] bg-[#FFFDF9] p-2.5 shadow-xs hover:border-[#1A66FF]/50 hover:shadow-md transition-all"
               >
                 <div>
                   <div
-                    className={`relative flex h-28 flex-col items-center justify-center overflow-hidden rounded-xl bg-gradient-to-br ${post.bg} p-1.5`}
+                    className={`relative flex h-28 flex-col items-center justify-center overflow-hidden rounded-xl bg-gradient-to-br ${post.bg}`}
                   >
-                    <img
-                      src={post.image}
-                      alt={post.title}
-                      className="h-20 w-24 object-contain mix-blend-multiply"
-                    />
-                    <span className="absolute top-1.5 left-1.5 rounded-full bg-white/95 px-2 py-0.5 text-[9px] font-bold text-[#0B1B3B]">
+                    {post.image ? (
+                      <img
+                        src={post.image}
+                        alt={post.title}
+                        className="h-full w-full object-cover transition-transform duration-300 group-hover:scale-105"
+                      />
+                    ) : (
+                      <div className="flex flex-col items-center justify-center gap-1 text-[#1A66FF]/85">
+                        <InstagramIcon className="h-6 w-6" />
+                        <span className="text-[9px] font-bold uppercase tracking-wider text-[#6B3A1F]">
+                          @waffleislandpdy
+                        </span>
+                      </div>
+                    )}
+                    <span className="absolute top-1.5 left-1.5 rounded-full bg-white/95 px-2 py-0.5 text-[9px] font-bold text-[#4E230B] shadow-xs">
                       {post.tag}
                     </span>
                   </div>
-                  <h3 className="mt-2 font-[Fredoka] text-xs font-bold text-[#0B1B3B]">
+                  <h3 className="mt-2 font-[Fredoka] text-xs font-bold text-[#4E230B]">
                     {post.title}
                   </h3>
-                  <p className="mt-0.5 text-[11px] leading-snug text-slate-500 line-clamp-2">
+                  <p className="mt-0.5 text-[11px] leading-snug text-[#7C5438] line-clamp-2">
                     {post.caption}
                   </p>
                 </div>
 
-                <div className="mt-2 flex items-center justify-between border-t border-slate-100 pt-1.5 text-[11px] text-slate-500">
+                <div className="mt-2 flex items-center justify-between border-t border-[#F4E3CC] pt-1.5 text-[11px] text-[#7C5438]">
                   <button
                     type="button"
                     onClick={() => toggleLike(post.id)}
                     aria-label={`Like ${post.title}`}
                     aria-pressed={isLiked}
-                    className="inline-flex items-center gap-1 cursor-pointer hover:text-[#FF3B5C]"
+                    className="inline-flex items-center gap-1 cursor-pointer hover:text-[#E11D48]"
                   >
                     <Heart
-                      className={`h-3.5 w-3.5 ${isLiked ? 'fill-[#FF3B5C] text-[#FF3B5C]' : ''}`}
+                      className={`h-3.5 w-3.5 ${isLiked ? 'fill-[#E11D48] text-[#E11D48]' : ''}`}
                       aria-hidden="true"
                     />
                     <span className="font-semibold">{isLiked ? '128' : '127'}</span>
                   </button>
-                  <MessageCircle className="h-3.5 w-3.5 text-slate-400" aria-hidden="true" />
+                  <MessageCircle className="h-3.5 w-3.5 text-[#C9A885]" aria-hidden="true" />
                 </div>
               </article>
             );
@@ -336,7 +386,7 @@ export const Page5Community: React.FC<Page5CommunityProps> = ({ onNavigate }) =>
             onClick={() => onNavigate('home')}
             className="text-xs font-bold text-[#1A66FF] hover:underline cursor-pointer sm:text-sm"
           >
-            ← Back to Waffle Island Home
+            &larr; Back to Waffle Island Home
           </button>
         </div>
       </section>

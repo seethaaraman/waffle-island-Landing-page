@@ -1,5 +1,5 @@
 import React, { useEffect, useRef } from 'react';
-import { Clock, Flame, MapPin, Sparkles, Star, X } from 'lucide-react';
+import { Check, Clock, Flame, MapPin, Star, UtensilsCrossed, X } from 'lucide-react';
 import type { MenuItem } from '../data/waffleData';
 
 interface FlavorModalProps {
@@ -67,18 +67,32 @@ export const FlavorModal: React.FC<FlavorModalProps> = ({
       {...({ closedby: 'any' } as Record<string, string>)}
       aria-labelledby="flavor-modal-title"
       onClose={() => onClose()}
-      className="m-auto w-[min(92vw,540px)] rounded-3xl border-2 border-[#0B1B3B] bg-white p-0 text-[#0B1B3B] shadow-2xl"
+      className="m-auto w-[min(92vw,540px)] rounded-3xl border border-[#EAD6BA] bg-[#FFFDF9] p-0 text-[#4E230B] shadow-2xl"
     >
       {item && (
         <div className="relative overflow-hidden">
-          <div className={`relative h-56 w-full bg-gradient-to-br ${item.cardBg ?? 'from-[#FFFBEB] to-[#EFF6FF]'} p-5 flex items-center justify-center`}>
-            <img
-              src={item.image}
-              alt={item.name}
-              className="h-44 w-44 object-contain drop-shadow-[0_14px_20px_rgba(11,27,59,0.22)] rounded-2xl mix-blend-multiply"
-            />
+          <div className="relative h-60 w-full bg-gradient-to-br from-[#FFF4E0] via-[#FFF8EE] to-[#E3F6FF] flex items-center justify-center overflow-hidden">
+            {item.image ? (
+              <img
+                src={item.image}
+                alt={item.name}
+                className="h-full w-full object-cover"
+              />
+            ) : (
+              <div className="flex flex-col items-center justify-center gap-2 text-center">
+                <span className="flex h-16 w-16 items-center justify-center rounded-3xl border border-[#EAD6BA] bg-white text-[#1A66FF] shadow-sm">
+                  <UtensilsCrossed className="h-7 w-7" aria-hidden="true" />
+                </span>
+                <span className="font-[Fredoka] text-sm font-bold text-[#4E230B]">
+                  {item.subCategory}
+                </span>
+                <span className="text-[11px] font-semibold uppercase tracking-wider text-[#8A5A3C]">
+                  Fresh In-Café Creation
+                </span>
+              </div>
+            )}
             {item.badge && (
-              <span className={`absolute top-4 left-4 rounded-full px-3 py-1 text-xs font-bold shadow ${item.badgeColor ?? 'bg-[#0B1B3B] text-[#FFC700]'}`}>
+              <span className="absolute top-4 left-4 rounded-full bg-[#1A66FF] px-3 py-1 text-xs font-bold text-white shadow-sm">
                 {item.badge}
               </span>
             )}
@@ -86,7 +100,7 @@ export const FlavorModal: React.FC<FlavorModalProps> = ({
               type="button"
               onClick={() => dialogRef.current?.close()}
               aria-label="Close flavor details"
-              className="absolute top-4 right-4 flex h-9 w-9 items-center justify-center rounded-full bg-white/90 text-[#0B1B3B] border border-[#0B1B3B]/15 shadow hover:bg-white cursor-pointer"
+              className="absolute top-4 right-4 flex h-9 w-9 items-center justify-center rounded-full bg-white/95 text-[#4E230B] border border-[#EAD6BA] shadow-sm hover:bg-[#FFF3E0] cursor-pointer"
             >
               <X className="h-4 w-4" aria-hidden="true" />
             </button>
@@ -98,17 +112,17 @@ export const FlavorModal: React.FC<FlavorModalProps> = ({
                 <p className="text-xs font-bold uppercase tracking-wider text-[#1A66FF]">
                   {item.category}
                 </p>
-                <h1 id="flavor-modal-title" className="mt-0.5 font-[Fredoka] text-2xl font-bold text-[#0B1B3B]">
+                <h1 id="flavor-modal-title" className="mt-0.5 font-[Fredoka] text-2xl font-bold text-[#4E230B]">
                   {item.name}
                 </h1>
               </div>
-              <div className="inline-flex shrink-0 items-center gap-1 rounded-full bg-[#FFC700]/20 px-2.5 py-1 text-xs font-bold text-[#0B1B3B]">
-                <Star className="h-3.5 w-3.5 fill-[#FFC700] text-[#0B1B3B]" aria-hidden="true" />
+              <div className="inline-flex shrink-0 items-center gap-1 rounded-full bg-[#FEF3C7] px-2.5 py-1 text-xs font-bold text-[#4E230B] border border-[#FDE68A]">
+                <Star className="h-3.5 w-3.5 fill-[#F59E0B] text-[#F59E0B]" aria-hidden="true" />
                 Made Fresh
               </div>
             </div>
 
-            <p className="mt-3 text-sm leading-relaxed text-slate-600">
+            <p className="mt-3 text-sm leading-relaxed text-[#6B3A1F]/90">
               {item.description}
             </p>
 
@@ -116,37 +130,37 @@ export const FlavorModal: React.FC<FlavorModalProps> = ({
               {item.notes.map((note) => (
                 <span
                   key={note}
-                  className="inline-flex items-center gap-1.5 rounded-full border border-blue-100 bg-blue-50/70 px-3 py-1 text-xs font-semibold text-[#0B1B3B]"
+                  className="inline-flex items-center gap-1.5 rounded-full border border-[#EAD6BA] bg-[#FFF8EE] px-3 py-1 text-xs font-semibold text-[#4E230B]"
                 >
-                  <Sparkles className="h-3 w-3 text-[#1A66FF]" aria-hidden="true" />
+                  <Check className="h-3 w-3 text-[#1A66FF]" aria-hidden="true" />
                   {note}
                 </span>
               ))}
             </div>
 
-            <div className="mt-5 grid grid-cols-3 gap-2.5 rounded-2xl bg-slate-50 p-3 text-center border border-slate-100">
+            <div className="mt-5 grid grid-cols-3 gap-2.5 rounded-2xl bg-[#FFF6E9] p-3 text-center border border-[#EAD6BA]/70">
               <div>
-                <span className="block text-[11px] font-semibold text-slate-500">Serving Style</span>
-                <span className="text-xs sm:text-sm font-bold text-[#0B1B3B]">{item.servingStyle}</span>
+                <span className="block text-[11px] font-semibold text-[#8A5A3C]">Serving Style</span>
+                <span className="text-xs sm:text-sm font-bold text-[#4E230B]">{item.servingStyle}</span>
               </div>
               <div>
-                <span className="inline-flex items-center gap-1 text-[11px] font-semibold text-slate-500">
+                <span className="inline-flex items-center gap-1 text-[11px] font-semibold text-[#8A5A3C]">
                   <Clock className="h-3 w-3 text-[#1A66FF]" aria-hidden="true" /> Fresh Prep
                 </span>
-                <span className="block text-xs sm:text-sm font-bold text-[#0B1B3B]">{item.prepTime}</span>
+                <span className="block text-xs sm:text-sm font-bold text-[#4E230B]">{item.prepTime}</span>
               </div>
               <div>
-                <span className="inline-flex items-center gap-1 text-[11px] font-semibold text-slate-500">
-                  <Flame className="h-3 w-3 text-[#FF3B5C]" aria-hidden="true" /> Batter / Series
+                <span className="inline-flex items-center gap-1 text-[11px] font-semibold text-[#8A5A3C]">
+                  <Flame className="h-3 w-3 text-[#F59E0B]" aria-hidden="true" /> Batter / Series
                 </span>
-                <span className="block text-xs sm:text-sm font-bold text-[#0B1B3B]">{item.subCategory}</span>
+                <span className="block text-xs sm:text-sm font-bold text-[#4E230B]">{item.subCategory}</span>
               </div>
             </div>
 
-            <div className="mt-5 flex items-center justify-between gap-3 rounded-2xl bg-[#FFFBEB] px-4 py-3 border border-[#FFC700]/60">
-              <div className="text-xs text-[#0B1B3B]">
-                <strong className="block font-bold">100% Freshly Baked In-Cafe</strong>
-                <span className="text-slate-600">No online cart — crafted hot at our Puducherry counters!</span>
+            <div className="mt-5 flex items-center justify-between gap-3 rounded-2xl bg-[#EFF6FF] px-4 py-3 border border-[#BFDBFE]">
+              <div className="text-xs text-[#4E230B]">
+                <strong className="block font-bold text-[#1E40AF]">100% Freshly Baked In-Cafe</strong>
+                <span className="text-[#4E230B]/75">Crafted hot at our Pondicherry counters!</span>
               </div>
               <button
                 type="button"
@@ -154,7 +168,7 @@ export const FlavorModal: React.FC<FlavorModalProps> = ({
                   dialogRef.current?.close();
                   onVisitOutlets();
                 }}
-                className="shrink-0 inline-flex items-center gap-1.5 rounded-xl bg-[#1A66FF] px-4 py-2 text-xs font-bold text-white shadow-[0_3px_0_#0B1B3B] hover:brightness-110 cursor-pointer"
+                className="btn-tactile shrink-0 inline-flex items-center gap-1.5 rounded-full bg-[#1A66FF] px-4 py-2 text-xs font-bold text-white shadow-sm cursor-pointer"
               >
                 <MapPin className="h-3.5 w-3.5" aria-hidden="true" />
                 Visit Outlet

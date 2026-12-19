@@ -7,7 +7,8 @@ interface RevealProps {
 }
 
 /**
- * Scroll-triggered entrance with fail-safe visible rest state.
+ * Scroll-triggered entrance with fail-safe visible rest state so sections
+ * never stay hidden during fast jumps, print, or full-page captures.
  */
 export const Reveal: React.FC<RevealProps> = ({
   children,
@@ -33,11 +34,19 @@ export const Reveal: React.FC<RevealProps> = ({
           obs.disconnect();
         }
       },
-      { threshold: 0.12 }
+      { threshold: 0.02 }
     );
 
     obs.observe(el);
-    return () => obs.disconnect();
+    const fallbackTimer = window.setTimeout(() => {
+      setVisible(true);
+      obs.disconnect();
+    }, 350);
+
+    return () => {
+      window.clearTimeout(fallbackTimer);
+      obs.disconnect();
+    };
   }, []);
 
   return (
@@ -47,8 +56,8 @@ export const Reveal: React.FC<RevealProps> = ({
         transitionDelay: `${delay}ms`,
         transitionTimingFunction: 'cubic-bezier(0.16, 1, 0.3, 1)',
       }}
-      className={`transition-all duration-700 ${
-        visible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-6'
+      className={`transition-all duration-500 ${
+        visible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-4'
       } ${className}`}
     >
       {children}

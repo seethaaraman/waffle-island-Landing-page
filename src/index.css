@@ -2,12 +2,18 @@
 
 @theme {
   --font-display: "Fredoka", "Plus Jakarta Sans", system-ui, sans-serif;
+  --font-script: "Pacifico", cursive;
   --font-sans: "Plus Jakarta Sans", system-ui, sans-serif;
   --font-mono: "JetBrains Mono", ui-monospace, monospace;
+  --color-cocoa: #4E230B;
+  --color-ocean-blue: #1A66FF;
+  --color-cream: #FFF8EE;
+  --color-amber: #F59E0B;
+  --color-ocean: #1CA3EC;
   --color-cobalt: #1A66FF;
-  --color-sunshine: #FFC700;
-  --color-navy: #0B1B3B;
-  --color-berry: #FF3B5C;
+  --color-sunshine: #F59E0B;
+  --color-navy: #4E230B;
+  --color-berry: #E11D48;
 }
 
 :root {
@@ -17,8 +23,8 @@
 
 html,
 body {
-  background-color: #fcfcfc;
-  color: #0b1b3b;
+  background-color: #FFF8EE;
+  color: #4E230B;
   font-family: var(--font-sans);
   overflow-x: clip;
   scroll-behavior: smooth;
@@ -27,47 +33,39 @@ body {
 }
 
 ::selection {
-  background: rgba(255, 199, 0, 0.45);
-  color: #0b1b3b;
+  background: rgba(245, 158, 11, 0.32);
+  color: #4E230B;
 }
 
 :where(a:any-link, button, summary, [tabindex]):focus-visible {
-  outline: 3px solid #1a66ff;
+  outline: 3px solid #1A66FF;
   outline-offset: 2px;
 }
 
-/* Chunky Waffle Island Sticker Display Typography */
-.text-chunky-yellow {
-  font-family: var(--font-display);
-  color: #ffc700;
-  -webkit-text-stroke: 2.5px #0b1b3b;
-  paint-order: stroke fill;
-  text-shadow: 0 4px 0 #0b1b3b, 0 10px 18px rgba(11, 27, 59, 0.12);
+.font-script {
+  font-family: "Pacifico", cursive;
+  font-weight: 400;
 }
 
-.text-chunky-white {
+/* Warm Coastal Display Typography */
+.text-cocoa-display {
   font-family: var(--font-display);
-  color: #ffffff;
-  -webkit-text-stroke: 2.5px #0b1b3b;
-  paint-order: stroke fill;
-  text-shadow: 0 4px 0 #0b1b3b, 0 10px 18px rgba(11, 27, 59, 0.12);
+  color: #4E230B;
+  text-shadow: 0 2px 0 rgba(255, 255, 255, 0.75);
 }
 
-.text-chunky-blue {
-  font-family: var(--font-display);
-  color: #1a66ff;
-  -webkit-text-stroke: 2.5px #0b1b3b;
-  paint-order: stroke fill;
-  text-shadow: 0 4px 0 #0b1b3b, 0 10px 18px rgba(26, 102, 255, 0.16);
+.text-blue-script {
+  font-family: var(--font-script);
+  color: #1A66FF;
 }
 
 .frosted-nav {
-  background: rgba(255, 255, 255, 0.88);
+  background: rgba(255, 250, 243, 0.9);
   -webkit-backdrop-filter: blur(14px);
   backdrop-filter: blur(14px);
   box-shadow:
-    0 1px 2px rgba(11, 27, 59, 0.05),
-    0 10px 28px rgba(11, 27, 59, 0.07);
+    0 2px 8px rgba(78, 35, 11, 0.06),
+    0 10px 28px rgba(78, 35, 11, 0.07);
 }
 
 .tabs-scroll {
@@ -79,9 +77,9 @@ body {
   display: none;
 }
 
-/* Clean, restrained tactile button transition */
+/* Clean tactile button transition */
 .btn-tactile {
-  transition: transform 160ms var(--ease-out-expo), filter 160ms ease;
+  transition: transform 170ms var(--ease-out-expo), filter 170ms ease, box-shadow 170ms ease;
 }
 
 .btn-tactile:hover {
@@ -97,8 +95,8 @@ body {
 @keyframes blurRise {
   from {
     opacity: 0;
-    transform: translateY(18px);
-    filter: blur(6px);
+    transform: translateY(16px);
+    filter: blur(5px);
   }
   to {
     opacity: 1;
@@ -110,7 +108,7 @@ body {
 @keyframes fadeRise {
   from {
     opacity: 0;
-    transform: translateY(14px);
+    transform: translateY(12px);
   }
   to {
     opacity: 1;
@@ -132,7 +130,7 @@ body {
 @keyframes pageEnter {
   from {
     opacity: 0;
-    transform: translateY(10px);
+    transform: translateY(8px);
   }
   to {
     opacity: 1;
@@ -140,20 +138,33 @@ body {
   }
 }
 
+@keyframes gentleFloat {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-7px);
+  }
+}
+
+.animate-float {
+  animation: gentleFloat 5s ease-in-out infinite;
+}
+
 .page-enter {
-  animation: pageEnter 340ms var(--ease-out-expo) both;
+  animation: pageEnter 320ms var(--ease-out-expo) both;
 }
 
 .in-blur {
-  animation: blurRise 0.65s var(--ease-out-expo) var(--d, 0ms) both;
+  animation: blurRise 0.6s var(--ease-out-expo) var(--d, 0ms) both;
 }
 
 .in-fade {
-  animation: fadeRise 0.6s var(--ease-out-expo) var(--d, 0ms) both;
+  animation: fadeRise 0.55s var(--ease-out-expo) var(--d, 0ms) both;
 }
 
 .in-down {
-  animation: fadeDown 0.5s var(--ease-out-expo) var(--d, 0ms) both;
+  animation: fadeDown 0.48s var(--ease-out-expo) var(--d, 0ms) both;
 }
 
 /* Compact Depth Carousel */
@@ -234,7 +245,7 @@ dialog:modal {
 }
 
 dialog::backdrop {
-  background: rgba(11, 27, 59, 0.56);
+  background: rgba(78, 35, 11, 0.52);
   backdrop-filter: blur(6px);
   overflow: hidden;
   overscroll-behavior: contain;
@@ -259,7 +270,8 @@ dialog[open] {
   .in-blur,
   .in-fade,
   .in-down,
-  .page-enter {
+  .page-enter,
+  .animate-float {
     animation: none !important;
   }
   .dc-item,
@@ -269,43 +281,37 @@ dialog[open] {
 }
 
 /* =========================================================
-   Distinct Rich Per-Page Waffle Island Ambient Backgrounds
+   Tropical Coastal Pondicherry Theme — Per-Page Surfaces
    ========================================================= */
 .bg-page-home {
-  background-color: #fcfcfc;
+  background-color: #FFF8EE;
 }
 
-/* Menu Page: Rich Golden Waffle-Iron Checkered Canvas */
+/* Menu Page: Warm Vanilla Cream & Subtle Waffle Grid */
 .bg-page-menu {
-  background-color: #ffe89e;
+  background-color: #FFF6E8;
   background-image:
-    radial-gradient(ellipse 65% 45% at 8% 12%, rgba(255, 255, 255, 0.55), transparent 68%),
-    radial-gradient(ellipse 60% 45% at 92% 85%, rgba(26, 102, 255, 0.16), transparent 68%),
-    url("data:image/svg+xml,%3Csvg width='72' height='72' viewBox='0 0 72 72' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' stroke='%238A4812' stroke-opacity='0.14' stroke-width='2'%3E%3Cpath d='M-18 18 L54 -18 M0 36 L72 0 M18 54 L90 18 M-18 54 L54 90 M0 18 L72 54 M18 -18 L90 18'/%3E%3C/g%3E%3C/svg%3E"),
-    linear-gradient(155deg, #fff1b8 0%, #ffe07d 52%, #ffd059 100%);
+    radial-gradient(ellipse 65% 45% at 8% 10%, rgba(203, 239, 255, 0.55), transparent 68%),
+    radial-gradient(ellipse 60% 45% at 92% 85%, rgba(26,102,255, 0.08), transparent 68%),
+    url("data:image/svg+xml,%3Csvg width='72' height='72' viewBox='0 0 72 72' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' stroke='%238A4812' stroke-opacity='0.075' stroke-width='1.8'%3E%3Cpath d='M-18 18 L54 -18 M0 36 L72 0 M18 54 L90 18 M-18 54 L54 90 M0 18 L72 54 M18 -18 L90 18'/%3E%3C/g%3E%3C/svg%3E"),
+    linear-gradient(160deg, #FFFBF4 0%, #FFF4E2 55%, #FDEBD2 100%);
 }
 
-/* Craft Waffle Page: Frosted Sky, Berry & Golden Studio + Vivid Sprinkles */
-.bg-page-craft {
-  background-color: #e6f0ff;
-  background-image:
-    url("data:image/svg+xml,%3Csvg width='128' height='128' viewBox='0 0 128 128' xmlns='http://www.w3.org/2000/svg'%3E%3Cg opacity='0.34'%3E%3Crect x='14' y='18' width='14' height='4.5' rx='2.25' transform='rotate(28 21 20)' fill='%23FF3B5C'/%3E%3Crect x='78' y='14' width='13' height='4.5' rx='2.25' transform='rotate(-34 84 16)' fill='%231A66FF'/%3E%3Crect x='48' y='56' width='14' height='4.5' rx='2.25' transform='rotate(-18 55 58)' fill='%23F59E0B'/%3E%3Crect x='98' y='66' width='13' height='4.5' rx='2.25' transform='rotate(42 104 68)' fill='%234A220A'/%3E%3Crect x='22' y='92' width='14' height='4.5' rx='2.25' transform='rotate(-40 29 94)' fill='%2310B981'/%3E%3Crect x='68' y='104' width='13' height='4.5' rx='2.25' transform='rotate(20 74 106)' fill='%23FF3B5C'/%3E%3Ccircle cx='40' cy='28' r='3.5' fill='%234A220A'/%3E%3Ccircle cx='108' cy='36' r='3' fill='%23FFC700'/%3E%3Ccircle cx='16' cy='64' r='3' fill='%231A66FF'/%3E%3Ccircle cx='88' cy='86' r='3.5' fill='%234A220A'/%3E%3C/g%3E%3C/svg%3E"),
-    linear-gradient(145deg, #dcebff 0%, #fff2c6 52%, #ffe0ea 100%);
-}
-
-/* Outlets Page: Coastal Puducherry ECR Blue Waves & Sunshine Glow */
+/* Outlets Page: Pondicherry Turquoise Waves & Warm Sand */
 .bg-page-outlets {
-  background-color: #c8e0ff;
+  background-color: #E3F6FF;
   background-image:
-    radial-gradient(ellipse 65% 42% at 88% 8%, rgba(255, 199, 0, 0.35), transparent 68%),
-    url("data:image/svg+xml,%3Csvg width='240' height='96' viewBox='0 0 240 96' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M0 44 Q60 18 120 44 T240 44 L240 96 L0 96 Z' fill='%231A66FF' fill-opacity='0.09'/%3E%3Cpath d='M0 68 Q60 44 120 68 T240 68 L240 96 L0 96 Z' fill='%231A66FF' fill-opacity='0.08'/%3E%3C/svg%3E"),
-    linear-gradient(170deg, #b8d8ff 0%, #dbeaff 48%, #fff1c2 100%);
+    radial-gradient(ellipse 65% 42% at 88% 8%, rgba(251, 191, 36, 0.25), transparent 68%),
+    url("data:image/svg+xml,%3Csvg width='240' height='96' viewBox='0 0 240 96' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M0 44 Q60 18 120 44 T240 44 L240 96 L0 96 Z' fill='%231CA3EC' fill-opacity='0.09'/%3E%3Cpath d='M0 68 Q60 44 120 68 T240 68 L240 96 L0 96 Z' fill='%231A66FF' fill-opacity='0.05'/%3E%3C/svg%3E"),
+    linear-gradient(170deg, #CBEFFF 0%, #ECFAFF 48%, #FFF7E8 100%);
 }
 
-/* Community Page: Clean Editorial Light Surface */
-.bg-page-community {
-  background-color: #fcfcfc;
+/* Community Page: Clean Sunlit Coastal Cream */
+.bg-page-community,
+.bg-page-events,
+.bg-page-franchise {
+  background-color: #FFF8EE;
   background-image:
-    radial-gradient(ellipse 65% 40% at 15% 0%, rgba(26, 102, 255, 0.055), transparent 70%),
-    radial-gradient(ellipse 55% 35% at 85% 5%, rgba(255, 199, 0, 0.08), transparent 70%);
+    radial-gradient(ellipse 65% 40% at 15% 0%, rgba(28, 163, 236, 0.1), transparent 70%),
+    radial-gradient(ellipse 55% 35% at 85% 5%, rgba(26,102,255, 0.08), transparent 70%);
 }

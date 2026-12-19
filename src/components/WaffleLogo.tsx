@@ -14,13 +14,13 @@ export const WaffleLogo: React.FC<WaffleLogoProps> = ({
   const isLg = size === 'lg';
 
   return (
-    <div className="inline-flex items-center gap-3 sm:gap-3.5 select-none">
+    <div className="inline-flex items-center gap-2.5 sm:gap-3 select-none">
       <img
         src="/logo-mark.png"
         alt="Waffle Island logo"
         className={`${
-          isLg ? 'h-14 sm:h-16' : 'h-13 sm:h-15'
-        } w-auto shrink-0 object-contain drop-shadow-[0_3px_8px_rgba(11,27,59,0.14)]`}
+          isLg ? 'h-13 sm:h-15' : 'h-11 sm:h-13'
+        } w-auto shrink-0 object-contain drop-shadow-[0_3px_8px_rgba(78,35,11,0.16)]`}
         draggable={false}
       />
 
@@ -28,18 +28,18 @@ export const WaffleLogo: React.FC<WaffleLogoProps> = ({
         <div className="leading-none">
           <div
             className={`flex items-baseline gap-1.5 font-[Fredoka] font-bold tracking-tight ${
-              isLg ? 'text-[1.65rem] sm:text-[1.85rem]' : 'text-[1.5rem] sm:text-[1.75rem]'
+              isLg ? 'text-[1.55rem] sm:text-[1.75rem]' : 'text-[1.35rem] sm:text-[1.55rem]'
             }`}
           >
-            <span className={inverted ? 'text-[#FFC700]' : 'text-[#4A220A]'}>Waffle</span>
-            <span className={inverted ? 'text-[#60A5FA]' : 'text-[#1A66FF]'}>Island</span>
+            <span className={inverted ? 'text-[#FDE68A]' : 'text-[#4E230B]'}>Waffle</span>
+            <span className="text-[#1A66FF]">Island</span>
           </div>
           <p
-            className={`mt-1 text-[10px] sm:text-[11px] font-extrabold tracking-[0.22em] uppercase ${
-              inverted ? 'text-slate-300' : 'text-[#D97706]'
+            className={`mt-0.5 text-[9.5px] sm:text-[10px] font-extrabold tracking-[0.22em] uppercase ${
+              inverted ? 'text-[#60A5FA]' : 'text-[#1A66FF]'
             }`}
           >
-            Puducherry
+            Pondicherry
           </p>
         </div>
       )}
