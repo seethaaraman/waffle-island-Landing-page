@@ -17,16 +17,22 @@ const WINDOW_MS = 24 * 60 * 60 * 1000;
 const ipHits = new Map<string, number[]>();
 
 function extractClientIp(req: IncomingReq): string {
+  const edgeHeader =
+    req.headers['x-vercel-forwarded-for'] ??
+    req.headers['cf-connecting-ip'] ??
+    req.headers['x-real-ip'];
+  const rawEdge = Array.isArray(edgeHeader) ? edgeHeader[0] : edgeHeader;
+  if (rawEdge) {
+    const first = rawEdge.split(',')[0]?.trim();
+    if (first) return normalizeIp(first);
+  }
+
   const forwarded = req.headers['x-forwarded-for'];
   const rawForwarded = Array.isArray(forwarded) ? forwarded[0] : forwarded;
   if (rawForwarded) {
     const firstHop = rawForwarded.split(',')[0]?.trim();
     if (firstHop) return normalizeIp(firstHop);
   }
-
-  const realIp = req.headers['x-real-ip'] ?? req.headers['cf-connecting-ip'];
-  const rawReal = Array.isArray(realIp) ? realIp[0] : realIp;
-  if (rawReal) return normalizeIp(rawReal.trim());
 
   return normalizeIp(req.socket?.remoteAddress || 'unknown');
 }

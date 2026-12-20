@@ -161,6 +161,15 @@ function checkAndRecordIpLimit_(clientIp) {
   }
 }
 
+function safeCellForSheet_(value) {
+  var str = value === null || value === undefined ? '' : String(value);
+  // Prefix leading +, =, -, or @ with an apostrophe so Google Sheets stores phone numbers as plain text instead of #ERROR! formulas.
+  if (/^[=+\-@]/.test(str)) {
+    return "'" + str;
+  }
+  return str;
+}
+
 function doPost(e) {
   try {
     var rawBody = e && e.postData && e.postData.contents ? e.postData.contents : '{}';
@@ -209,7 +218,7 @@ function doPost(e) {
 
     var timestamp = Utilities.formatDate(new Date(), TIMEZONE, 'dd-MMM-yyyy hh:mm:ss a');
     var row = cfg.mapRow(data, timestamp);
-    sheet.appendRow(row);
+    sheet.appendRow(row.map(safeCellForSheet_));
 
     if (NOTIFY_EMAIL) {
       try {
