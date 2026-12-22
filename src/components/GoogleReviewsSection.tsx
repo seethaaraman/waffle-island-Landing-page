@@ -1,7 +1,8 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { APIProvider, useMapsLibrary } from '@vis.gl/react-google-maps';
-import { ExternalLink, MapPin, Star } from 'lucide-react';
+import { ArrowLeft, ArrowRight, ExternalLink, MapPin, Star } from 'lucide-react';
 import {
+  OUTLET_REVIEW_SUMMARY,
   OUTLETS,
   STATIC_GOOGLE_REVIEWS,
   type OutletLocation,
@@ -43,6 +44,19 @@ interface PlaceReviewBundle {
   userRatingCount?: number;
   googleMapsUri: string;
   reviews: FetchedReview[];
+}
+
+export interface ReviewCardData {
+  id: string;
+  author: string;
+  meta: string;
+  authorUri?: string;
+  authorPhotoUri?: string;
+  avatarBg: string;
+  rating: number;
+  timeAgo: string;
+  text: string;
+  outletTag?: string;
 }
 
 const MEMORY_REVIEW_CACHE: Record<string, PlaceReviewBundle> = {};
@@ -93,124 +107,230 @@ function recordSessionApiCall() {
   }
 }
 
-const StaticReviewsAndOutletButtons: React.FC = () => {
+function getOutletReviewsFallback(outlet: OutletLocation): ReviewCardData[] {
+  return STATIC_GOOGLE_REVIEWS.filter((rev) => rev.outletId === outlet.id).map((rev) => ({
+    id: rev.id,
+    author: rev.author,
+    meta: rev.meta,
+    avatarBg: rev.avatarBg,
+    rating: rev.rating,
+    timeAgo: rev.timeAgo,
+    text: rev.text,
+    outletTag: rev.outletTag,
+  }));
+}
+
+interface ReviewCarouselProps {
+  ariaLabel: string;
+  reviews: ReviewCardData[];
+  trailingActionCard?: {
+    title: string;
+    subtitle: string;
+    href: string;
+    ctaLabel: string;
+  };
+}
+
+const ReviewCarousel: React.FC<ReviewCarouselProps> = ({
+  ariaLabel,
+  reviews,
+  trailingActionCard,
+}) => {
+  const totalSlides = reviews.length + (trailingActionCard ? 1 : 0);
+  const [activeIdx, setActiveIdx] = useState(0);
+  const trackRef = useRef<HTMLDivElement>(null);
+
+  const selectSlide = (nextIdx: number) => {
+    if (totalSlides === 0) return;
+    const wrapped = (nextIdx + totalSlides) % totalSlides;
+    setActiveIdx(wrapped);
+
+    const track = trackRef.current;
+    if (!track) return;
+    const card = track.children[wrapped] as HTMLElement | undefined;
+    if (!card) return;
+    const targetLeft = Math.max(
+      0,
+      card.offsetLeft - (track.clientWidth - card.clientWidth) / 2
+    );
+    track.scrollTo({ left: targetLeft, behavior: 'smooth' });
+  };
+
   return (
-    <div className="space-y-6">
-      {/* Real Google Reviews Grid (5 customer reviews from Waffle Island Google Maps) */}
-      <div className="grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-3">
-        {STATIC_GOOGLE_REVIEWS.map((rev) => (
-          <article
-            key={rev.id}
-            className="flex h-full flex-col justify-between rounded-2xl border border-[#EAD6BA] bg-[#FFFDF9] p-5 shadow-[0_6px_18px_rgba(78,35,11,0.05)]"
+    <div
+      tabIndex={0}
+      aria-roledescription="carousel"
+      aria-label={ariaLabel}
+      onKeyDown={(e) => {
+        if (e.key === 'ArrowRight') selectSlide(activeIdx + 1);
+        if (e.key === 'ArrowLeft') selectSlide(activeIdx - 1);
+      }}
+      className="space-y-3 focus:outline-none"
+    >
+      <div className="flex items-center justify-between gap-2">
+        <span className="font-mono text-[11px] font-bold uppercase tracking-wider text-[#8A5A3C]">
+          Review {String(activeIdx + 1).padStart(2, '0')} / {String(totalSlides).padStart(2, '0')}
+        </span>
+
+        <div className="flex items-center gap-2">
+          <button
+            type="button"
+            onClick={() => selectSlide(activeIdx - 1)}
+            aria-label={`Previous review in ${ariaLabel}`}
+            className="btn-tactile flex h-9 w-9 items-center justify-center rounded-full border border-[#EAD6BA] bg-white text-[#4E230B] shadow-xs hover:border-[#1A66FF] hover:bg-[#1A66FF] hover:text-white transition-colors cursor-pointer"
           >
-            <div>
-              <div className="flex items-center justify-between gap-2">
-                <div
-                  className="flex items-center gap-0.5"
-                  aria-label={`${rev.rating} out of 5 stars`}
-                >
-                  {Array.from({ length: 5 }).map((_, i) => (
-                    <Star
-                      key={i}
-                      className={`h-3.5 w-3.5 ${
-                        i < rev.rating
-                          ? 'fill-[#F59E0B] text-[#F59E0B]'
-                          : 'fill-[#EAD6BA] text-[#EAD6BA]'
-                      }`}
-                      aria-hidden="true"
-                    />
-                  ))}
-                </div>
-                <span className="text-[11px] font-semibold text-[#8A5A3C]">
-                  {rev.timeAgo}
-                </span>
-              </div>
-
-              <p className="mt-2.5 text-sm leading-relaxed text-[#4E230B]">
-                &ldquo;{rev.text}&rdquo;
-              </p>
-            </div>
-
-            <div className="mt-4 flex items-center justify-between gap-2 border-t border-[#F4E3CC] pt-3">
-              <div className="flex items-center gap-2.5 min-w-0">
-                <span
-                  style={{ backgroundColor: rev.avatarBg }}
-                  className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full text-xs font-extrabold text-white"
-                >
-                  {rev.author.slice(0, 1).toUpperCase()}
-                </span>
-                <div className="min-w-0">
-                  <span className="block truncate text-xs font-bold text-[#4E230B]">
-                    {rev.author}
-                  </span>
-                  <span className="block truncate text-[11px] font-medium text-[#7C5438]">
-                    {rev.meta}
-                  </span>
-                </div>
-              </div>
-
-              {rev.outletTag && (
-                <span className="shrink-0 rounded-full bg-[#EFF6FF] px-2.5 py-0.5 text-[10px] font-bold text-[#1A66FF]">
-                  {rev.outletTag}
-                </span>
-              )}
-            </div>
-          </article>
-        ))}
+            <ArrowLeft className="h-4 w-4" aria-hidden="true" />
+          </button>
+          <button
+            type="button"
+            onClick={() => selectSlide(activeIdx + 1)}
+            aria-label={`Next review in ${ariaLabel}`}
+            className="btn-tactile flex h-9 w-9 items-center justify-center rounded-full bg-[#1A66FF] text-white shadow-xs hover:brightness-110 transition cursor-pointer"
+          >
+            <ArrowRight className="h-4 w-4" aria-hidden="true" />
+          </button>
+        </div>
       </div>
 
-      {/* Redirect Buttons to Google Reviews Section for Each of the 4 Outlets */}
-      <div className="rounded-3xl border border-[#EAD6BA] bg-[#FFFDF9] p-5 shadow-[0_8px_24px_rgba(78,35,11,0.06)]">
-        <div className="mb-3.5 flex flex-wrap items-center justify-between gap-2">
-          <div>
-            <span className="font-mono text-[11px] font-bold uppercase tracking-widest text-[#1A66FF]">
-              Read All &amp; Leave a Review
-            </span>
-            <h3 className="font-[Fredoka] text-lg font-bold text-[#4E230B]">
-              Open Google Reviews by Outlet
-            </h3>
-          </div>
-          <span className="text-xs font-semibold text-[#7C5438]">
-            Opens directly on Google Maps
-          </span>
-        </div>
-
-        <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4">
-          {OUTLETS.map((outlet) => (
-            <a
-              key={outlet.id}
-              href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(
-                outlet.googleQuery
-              )}`}
-              target="_blank"
-              rel="noreferrer"
-              className="btn-tactile flex flex-col justify-between rounded-2xl border border-[#EAD6BA] bg-gradient-to-b from-[#FFFDF9] to-[#FFF4E0] p-3.5 hover:border-[#1A66FF] hover:shadow-sm transition"
+      <div
+        ref={trackRef}
+        className="tabs-scroll flex snap-x snap-mandatory gap-4 overflow-x-auto pb-2 pt-1 scroll-smooth"
+      >
+        {reviews.map((rev, idx) => {
+          const isSelected = idx === activeIdx;
+          return (
+            <article
+              key={rev.id}
+              onClick={() => setActiveIdx(idx)}
+              className={`flex w-[84vw] max-w-[360px] shrink-0 snap-start cursor-pointer flex-col justify-between rounded-2xl border bg-[#FFFDF9] p-5 transition-all duration-200 sm:w-[335px] lg:w-[355px] ${
+                isSelected
+                  ? 'border-[#1A66FF] ring-2 ring-[#1A66FF]/12 shadow-[0_12px_28px_rgba(26,102,255,0.12)]'
+                  : 'border-[#EAD6BA] shadow-[0_6px_18px_rgba(78,35,11,0.05)] hover:border-[#1A66FF]/45'
+              }`}
             >
               <div>
-                <div className="flex items-center justify-between gap-1.5">
-                  <span className="inline-flex items-center gap-1 text-[10px] font-extrabold uppercase tracking-wider text-[#1A66FF]">
-                    <MapPin className="h-3 w-3 text-[#F59E0B]" aria-hidden="true" />
-                    {outlet.tag}
+                <div className="flex items-center justify-between gap-2">
+                  <div
+                    className="flex items-center gap-0.5"
+                    aria-label={`${rev.rating} out of 5 stars`}
+                  >
+                    {Array.from({ length: 5 }).map((_, i) => (
+                      <Star
+                        key={i}
+                        className={`h-3.5 w-3.5 ${
+                          i < rev.rating
+                            ? 'fill-[#F59E0B] text-[#F59E0B]'
+                            : 'fill-[#EAD6BA] text-[#EAD6BA]'
+                        }`}
+                        aria-hidden="true"
+                      />
+                    ))}
+                  </div>
+                  <span className="text-[11px] font-semibold text-[#8A5A3C]">
+                    {rev.timeAgo}
                   </span>
-                  <ExternalLink className="h-3.5 w-3.5 text-[#7C5438]" aria-hidden="true" />
                 </div>
-                <p className="mt-1 font-[Fredoka] text-sm font-bold text-[#4E230B]">
-                  {outlet.name}
+
+                <p className="mt-2.5 line-clamp-5 text-sm leading-relaxed text-[#4E230B]">
+                  &ldquo;{rev.text}&rdquo;
                 </p>
               </div>
 
-              <span className="mt-3 inline-flex items-center justify-center rounded-full bg-[#1A66FF] px-3 py-1.5 text-xs font-extrabold text-white shadow-xs">
-                View Google Reviews &rarr;
+              <div className="mt-4 flex items-center justify-between gap-2 border-t border-[#F4E3CC] pt-3">
+                <div className="flex items-center gap-2.5 min-w-0">
+                  {rev.authorPhotoUri ? (
+                    <img
+                      src={rev.authorPhotoUri}
+                      alt={rev.author}
+                      className="h-8 w-8 shrink-0 rounded-full border border-slate-200 object-cover"
+                    />
+                  ) : (
+                    <span
+                      style={{ backgroundColor: rev.avatarBg }}
+                      className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full text-xs font-extrabold text-white"
+                    >
+                      {rev.author.slice(0, 1).toUpperCase()}
+                    </span>
+                  )}
+                  <div className="min-w-0">
+                    {rev.authorUri ? (
+                      <a
+                        href={rev.authorUri}
+                        target="_blank"
+                        rel="noreferrer"
+                        onClick={(e) => e.stopPropagation()}
+                        className="block truncate text-xs font-bold text-[#4E230B] hover:text-[#1A66FF] hover:underline"
+                      >
+                        {rev.author}
+                      </a>
+                    ) : (
+                      <span className="block truncate text-xs font-bold text-[#4E230B]">
+                        {rev.author}
+                      </span>
+                    )}
+                    <span className="block truncate text-[11px] font-medium text-[#7C5438]">
+                      {rev.meta}
+                    </span>
+                  </div>
+                </div>
+
+                {rev.outletTag && (
+                  <span className="shrink-0 rounded-full bg-[#EFF6FF] px-2.5 py-0.5 text-[10px] font-bold text-[#1A66FF]">
+                    {rev.outletTag}
+                  </span>
+                )}
+              </div>
+            </article>
+          );
+        })}
+
+        {trailingActionCard && (
+          <a
+            href={trailingActionCard.href}
+            target="_blank"
+            rel="noreferrer"
+            className="flex w-[80vw] max-w-[320px] shrink-0 snap-start flex-col justify-between rounded-2xl border border-dashed border-[#1A66FF]/40 bg-gradient-to-br from-[#EFF6FF] via-[#FFFDF9] to-[#FFF4E0] p-5 transition-all hover:border-[#1A66FF] hover:shadow-md sm:w-[295px]"
+          >
+            <div>
+              <span className="inline-flex items-center gap-1 rounded-full bg-white px-2.5 py-1 text-[10px] font-extrabold uppercase tracking-wider text-[#1A66FF] shadow-xs">
+                <MapPin className="h-3 w-3 text-[#F59E0B]" aria-hidden="true" />
+                Google Maps
               </span>
-            </a>
-          ))}
-        </div>
+              <h4 className="mt-3 font-[Fredoka] text-lg font-bold text-[#4E230B]">
+                {trailingActionCard.title}
+              </h4>
+              <p className="mt-1 text-xs font-medium leading-relaxed text-[#6B3A1F]">
+                {trailingActionCard.subtitle}
+              </p>
+            </div>
+
+            <span className="mt-4 inline-flex items-center justify-center gap-1.5 rounded-full bg-[#1A66FF] px-4 py-2 text-xs font-extrabold text-white shadow-xs">
+              <span>{trailingActionCard.ctaLabel}</span>
+              <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
+            </span>
+          </a>
+        )}
+      </div>
+
+      {/* Dot Indicators */}
+      <div className="flex items-center justify-center gap-1.5 pt-1">
+        {Array.from({ length: totalSlides }).map((_, idx) => (
+          <button
+            key={idx}
+            type="button"
+            onClick={() => selectSlide(idx)}
+            aria-label={`Go to review ${idx + 1} in ${ariaLabel}`}
+            className={`h-2 rounded-full transition-all duration-200 cursor-pointer ${
+              idx === activeIdx ? 'w-6 bg-[#1A66FF]' : 'w-2 bg-[#EAD6BA] hover:bg-[#1A66FF]/40'
+            }`}
+          />
+        ))}
       </div>
     </div>
   );
 };
 
-const LiveReviewsLoader: React.FC<{
+const OutletLiveReviewCarousel: React.FC<{
   outlet: OutletLocation;
 }> = ({ outlet }) => {
   const placesLib = useMapsLibrary('places');
@@ -327,154 +447,178 @@ const LiveReviewsLoader: React.FC<{
     };
   }, [placesLib, outlet.id, outlet.googleQuery, outlet.name, outlet.address, outlet.mapsUrl]);
 
+  const mapsLink =
+    bundle?.googleMapsUri ??
+    `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(outlet.googleQuery)}`;
+
   if (loading) {
     return (
-      <div className="grid grid-cols-1 gap-4 md:grid-cols-3">
+      <div className="flex gap-4 overflow-hidden">
         {[1, 2, 3].map((k) => (
           <div
             key={k}
-            className="h-44 animate-pulse rounded-2xl border border-slate-200 bg-slate-50 p-4"
+            className="h-44 w-80 shrink-0 animate-pulse rounded-2xl border border-[#EAD6BA] bg-[#FFFDF9] p-4"
           />
         ))}
       </div>
     );
   }
 
-  if (errorMsg || !bundle) {
-    return <StaticReviewsAndOutletButtons />;
-  }
+  const liveReviews: ReviewCardData[] =
+    !errorMsg && bundle && bundle.reviews.length > 0
+      ? bundle.reviews.map((rev, idx) => ({
+          id: `${outlet.id}-live-${idx}`,
+          author: rev.authorName,
+          meta: 'Google Maps Reviewer',
+          authorUri: rev.authorUri,
+          authorPhotoUri: rev.authorPhotoUri,
+          avatarBg: '#1A66FF',
+          rating: Math.max(1, Math.min(5, Math.round(rev.rating))),
+          timeAgo: rev.relativeTime ?? 'Verified Visit',
+          text: rev.text || 'Rated on Google Maps.',
+          outletTag: outlet.tag,
+        }))
+      : getOutletReviewsFallback(outlet);
+
+  const summary = OUTLET_REVIEW_SUMMARY[outlet.id as keyof typeof OUTLET_REVIEW_SUMMARY];
 
   return (
-    <div className="space-y-4">
-      <div className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-slate-200 bg-white px-4 py-3">
+    <ReviewCarousel
+      ariaLabel={`${outlet.name} Google Reviews`}
+      reviews={liveReviews}
+      trailingActionCard={{
+        title: `More ${outlet.name} Reviews`,
+        subtitle: `See all ${
+          bundle?.userRatingCount ?? summary?.reviewCount ?? ''
+        } Google reviews, photos, and share your own visit at ${outlet.name}.`,
+        href: mapsLink,
+        ctaLabel: 'Open on Google Maps',
+      }}
+    />
+  );
+};
+
+const OutletReviewCardSection: React.FC<{
+  outlet: OutletLocation;
+  apiKey: string;
+}> = ({ outlet, apiKey }) => {
+  const mapsSearchUrl = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(
+    outlet.googleQuery
+  )}`;
+  const summary = OUTLET_REVIEW_SUMMARY[outlet.id as keyof typeof OUTLET_REVIEW_SUMMARY];
+
+  return (
+    <section
+      aria-labelledby={`outlet-reviews-${outlet.id}`}
+      className="rounded-[2rem] border border-[#EAD6BA] bg-[#FFFDF9] p-5 shadow-[0_10px_26px_rgba(78,35,11,0.05)] sm:p-7"
+    >
+      <div className="mb-4 flex flex-wrap items-start justify-between gap-3 border-b border-[#F4E3CC] pb-4">
         <div>
-          <p className="font-[Fredoka] text-lg font-bold text-[#0B1B3B]">{bundle.placeName}</p>
-          <p className="text-xs text-slate-500">{bundle.formattedAddress}</p>
-        </div>
-        <div className="flex flex-wrap items-center gap-3">
-          {typeof bundle.rating === 'number' && (
-            <div className="inline-flex items-center gap-1.5 rounded-full bg-[#FFC700]/20 px-3 py-1 text-xs font-extrabold text-[#0B1B3B]">
-              <Star className="h-3.5 w-3.5 fill-[#FFC700] text-[#FFC700]" aria-hidden="true" />
-              <span>{bundle.rating.toFixed(1)} Google Rating</span>
-              {typeof bundle.userRatingCount === 'number' && (
-                <span className="text-slate-600">
-                  ({bundle.userRatingCount.toLocaleString()} reviews)
-                </span>
-              )}
-            </div>
-          )}
-          <a
-            href={bundle.googleMapsUri}
-            target="_blank"
-            rel="noreferrer"
-            className="inline-flex items-center gap-1 text-xs font-bold text-[#1A66FF] hover:underline"
+          <div className="flex flex-wrap items-center gap-2">
+            <span className="inline-flex items-center gap-1 rounded-full bg-[#EFF6FF] border border-[#BFDBFE] px-2.5 py-0.5 text-[10px] font-extrabold uppercase tracking-wider text-[#1A66FF]">
+              <MapPin className="h-3 w-3 text-[#F59E0B]" aria-hidden="true" />
+              {outlet.tag}
+            </span>
+            {summary && (
+              <span className="inline-flex items-center gap-1 rounded-full bg-[#FEF3C7] border border-[#FDE68A] px-2.5 py-0.5 text-[11px] font-extrabold text-[#4E230B]">
+                <Star className="h-3 w-3 fill-[#F59E0B] text-[#F59E0B]" aria-hidden="true" />
+                {summary.rating.toFixed(1)} ({summary.reviewCount} Google Reviews)
+              </span>
+            )}
+            <span className="text-xs font-semibold text-[#8A5A3C]">{outlet.timings}</span>
+          </div>
+          <h3
+            id={`outlet-reviews-${outlet.id}`}
+            className="mt-1.5 font-[Fredoka] text-xl font-bold text-[#4E230B] sm:text-2xl"
           >
-            View on Google Maps <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
-          </a>
+            {outlet.name}
+          </h3>
+          <p className="mt-0.5 text-xs font-medium text-[#7C5438]">{outlet.address}</p>
         </div>
+
+        <a
+          href={mapsSearchUrl}
+          target="_blank"
+          rel="noreferrer"
+          className="btn-tactile inline-flex shrink-0 items-center gap-1.5 rounded-full border border-[#EAD6BA] bg-[#FFF8EE] px-4 py-2 text-xs font-extrabold text-[#1A66FF] hover:border-[#1A66FF] hover:bg-[#1A66FF] hover:text-white transition-colors"
+        >
+          <span>View All on Google Maps</span>
+          <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
+        </a>
       </div>
 
-      {bundle.reviews.length === 0 ? (
-        <StaticReviewsAndOutletButtons />
+      {apiKey ? (
+        <OutletLiveReviewCarousel outlet={outlet} />
       ) : (
-        <div className="grid grid-cols-1 gap-4 md:grid-cols-3">
-          {bundle.reviews.slice(0, 3).map((rev, idx) => (
-            <article
-              key={`${rev.authorName}-${idx}`}
-              className="flex h-full flex-col justify-between rounded-2xl border-2 border-[#FFC700] bg-white p-4 shadow-xs"
-            >
-              <div>
-                <div className="flex items-center justify-between gap-2">
-                  <div className="flex items-center gap-0.5 text-[#FFC700]">
-                    {Array.from({ length: Math.max(1, Math.min(5, Math.round(rev.rating))) }).map(
-                      (_, i) => (
-                        <Star key={i} className="h-3.5 w-3.5 fill-[#FFC700]" aria-hidden="true" />
-                      )
-                    )}
-                  </div>
-                  {rev.relativeTime && (
-                    <span className="text-[11px] font-medium text-slate-400">
-                      {rev.relativeTime}
-                    </span>
-                  )}
-                </div>
-                <p className="mt-2 line-clamp-5 text-sm font-medium leading-relaxed text-[#0B1B3B]">
-                  {rev.text ? `"${rev.text}"` : 'Rated on Google Maps.'}
-                </p>
-              </div>
-
-              <div className="mt-3.5 flex items-center justify-between gap-2 border-t border-slate-100 pt-2.5">
-                <div className="flex items-center gap-2.5 min-w-0">
-                  {rev.authorPhotoUri ? (
-                    <img
-                      src={rev.authorPhotoUri}
-                      alt={rev.authorName}
-                      className="h-8 w-8 rounded-full object-cover border border-slate-200"
-                    />
-                  ) : (
-                    <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-[#1A66FF] text-xs font-bold text-white">
-                      {rev.authorName.slice(0, 2).toUpperCase()}
-                    </span>
-                  )}
-                  <div className="min-w-0">
-                    {rev.authorUri ? (
-                      <a
-                        href={rev.authorUri}
-                        target="_blank"
-                        rel="noreferrer"
-                        className="block truncate text-xs font-bold text-[#0B1B3B] hover:text-[#1A66FF] hover:underline"
-                      >
-                        {rev.authorName}
-                      </a>
-                    ) : (
-                      <span className="block truncate text-xs font-bold text-[#0B1B3B]">
-                        {rev.authorName}
-                      </span>
-                    )}
-                    <span className="block text-[10px] font-semibold text-slate-400">
-                      Google Maps Reviewer
-                    </span>
-                  </div>
-                </div>
-              </div>
-            </article>
-          ))}
-        </div>
+        <ReviewCarousel
+          ariaLabel={`${outlet.name} Google Reviews`}
+          reviews={getOutletReviewsFallback(outlet)}
+          trailingActionCard={{
+            title: `Rate ${outlet.name}`,
+            subtitle: `Read all ${
+              summary?.reviewCount ?? ''
+            } Google reviews for ${outlet.name} or share your Waffle Island experience.`,
+            href: mapsSearchUrl,
+            ctaLabel: 'Open on Google Maps',
+          }}
+        />
       )}
-
-      <p className="text-right text-[11px] font-semibold text-slate-400">
-        Reviews powered by Google Maps Platform
-      </p>
-    </div>
+    </section>
   );
 };
 
 export const GoogleReviewsSection: React.FC = () => {
-  const [selectedOutletId, setSelectedOutletId] = useState<string>(OUTLETS[0].id);
+  const [selectedOutletFilter, setSelectedOutletFilter] = useState<string>('all');
   const apiKey = (import.meta.env.VITE_GOOGLE_MAPS_API_KEY as string | undefined)?.trim() ?? '';
-  const selectedOutlet = OUTLETS.find((o) => o.id === selectedOutletId) ?? OUTLETS[0];
+
+  const visibleOutlets =
+    selectedOutletFilter === 'all'
+      ? OUTLETS
+      : OUTLETS.filter((outlet) => outlet.id === selectedOutletFilter);
+
+  const outletBlocks = (
+    <div className="space-y-6">
+      {visibleOutlets.map((outlet) => (
+        <OutletReviewCardSection key={outlet.id} outlet={outlet} apiKey={apiKey} />
+      ))}
+    </div>
+  );
 
   return (
-    <section aria-labelledby="guest-wall-heading" className="mt-8">
-      <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
-        <div>
-          <span className="font-mono text-[11px] font-bold uppercase tracking-widest text-[#1A66FF]">
-            Verified Customer Feedback
-          </span>
-          <h2 id="guest-wall-heading" className="font-[Fredoka] text-2xl font-bold text-[#4E230B]">
-            Real Google Reviews
-          </h2>
-        </div>
+    <div className="mt-8">
+      <section aria-labelledby="outlet-reviews-heading" className="space-y-5">
+        <div className="flex flex-wrap items-end justify-between gap-3">
+          <div>
+            <span className="font-mono text-[11px] font-bold uppercase tracking-widest text-[#1A66FF]">
+              Branch-Wise Verified Reviews
+            </span>
+            <h2
+              id="outlet-reviews-heading"
+              className="font-[Fredoka] text-2xl font-bold text-[#4E230B] sm:text-3xl"
+            >
+              Google Reviews by Outlet
+            </h2>
+          </div>
 
-        {apiKey && (
           <div className="flex flex-wrap items-center gap-2">
+            <button
+              type="button"
+              onClick={() => setSelectedOutletFilter('all')}
+              className={`cursor-pointer rounded-full px-3.5 py-1.5 text-xs font-bold transition ${
+                selectedOutletFilter === 'all'
+                  ? 'bg-[#1A66FF] text-white shadow-sm'
+                  : 'border border-[#EAD6BA] bg-[#FFFDF9] text-[#6B3A1F] hover:border-[#1A66FF]/50'
+              }`}
+            >
+              All 4 Outlets
+            </button>
             {OUTLETS.map((outlet) => {
-              const active = outlet.id === selectedOutletId;
+              const active = selectedOutletFilter === outlet.id;
               return (
                 <button
                   key={outlet.id}
                   type="button"
-                  onClick={() => setSelectedOutletId(outlet.id)}
+                  onClick={() => setSelectedOutletFilter(outlet.id)}
                   className={`cursor-pointer rounded-full px-3.5 py-1.5 text-xs font-bold transition ${
                     active
                       ? 'bg-[#1A66FF] text-white shadow-sm'
@@ -486,16 +630,16 @@ export const GoogleReviewsSection: React.FC = () => {
               );
             })}
           </div>
-        )}
-      </div>
+        </div>
 
-      {apiKey ? (
-        <APIProvider apiKey={apiKey} version="weekly">
-          <LiveReviewsLoader outlet={selectedOutlet} />
-        </APIProvider>
-      ) : (
-        <StaticReviewsAndOutletButtons />
-      )}
-    </section>
+        {apiKey ? (
+          <APIProvider apiKey={apiKey} version="weekly">
+            {outletBlocks}
+          </APIProvider>
+        ) : (
+          outletBlocks
+        )}
+      </section>
+    </div>
   );
 };

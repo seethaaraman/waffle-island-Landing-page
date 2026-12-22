@@ -11,24 +11,15 @@ export interface EventsLeadPayload {
 
 export interface FranchiseLeadPayload {
   formType: 'franchise';
-  operatorRole: string;
-  involvement: string;
-  socialUrl: string;
-  education: string;
-  hospitalityExp: string;
-  priorFranchise: string;
-  businessCareer: string;
-  annualIncome: string;
   fullName: string;
-  email: string;
   phone: string;
+  whatsappNumber?: string;
+  email: string;
   currentCity: string;
+  state: string;
   targetCity: string;
-  storeFormat: string;
-  propertyStatus: string;
-  spaceArea: string;
-  timeline: string;
-  notes: string;
+  propertyStatus?: string;
+  storeFormat?: string;
   botField?: string;
 }
 
@@ -53,16 +44,14 @@ export function buildWhatsAppUrl(payload: LeadPayload): string {
         ]
       : [
           'Hi Waffle Island Team! I submitted a Franchise enquiry:',
-          `• Name: ${payload.fullName}`,
-          `• Email: ${payload.email}`,
-          `• Phone: ${payload.phone}`,
-          `• Current City: ${payload.currentCity}`,
-          `• Target City / Locality: ${payload.targetCity}`,
-          `• Store Format: ${payload.storeFormat}`,
-          `• Property Status: ${payload.propertyStatus}${payload.spaceArea ? ` (${payload.spaceArea})` : ''}`,
-          `• Launch Timeline: ${payload.timeline}`,
-          `• Operator Role: ${payload.operatorRole}`,
-          payload.notes ? `• Notes: ${payload.notes}` : '',
+          `• Full Name: ${payload.fullName}`,
+          `• Mobile Number: ${payload.phone}`,
+          payload.whatsappNumber ? `• WhatsApp Number: ${payload.whatsappNumber}` : '',
+          `• Email Address: ${payload.email}`,
+          `• City & State: ${payload.currentCity}, ${payload.state}`,
+          `• Preferred Franchise Location: ${payload.targetCity}`,
+          payload.propertyStatus ? `• Own Commercial Space: ${payload.propertyStatus}` : '',
+          payload.storeFormat ? `• Expected Investment Budget: ${payload.storeFormat}` : '',
         ];
 
   const message = lines.filter(Boolean).join('\n');

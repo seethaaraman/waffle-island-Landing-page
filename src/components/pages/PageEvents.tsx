@@ -27,9 +27,8 @@ const EVENT_TYPES = [
   { value: 'Birthday Celebration', label: 'Birthday Celebration', hint: 'Live waffles, mini pancakes & brownies' },
   { value: 'Wedding / Engagement', label: 'Wedding / Engagement', hint: 'Custom dessert bar for receptions & sangeet' },
   { value: 'Private Party', label: 'Private Party', hint: 'House gatherings & milestone dinners' },
-  { value: 'School / College Fest', label: 'School / College Fest', hint: 'High-volume student pop-up counter' },
-  { value: 'Festival / Event Collaboration', label: 'Festival / Event Collaboration', hint: 'Pop-up stalls & Pondicherry community fests' },
-  { value: 'Others', label: 'Others', hint: 'Tell us more in the comments below' },
+  { value: 'College Event / Culturals', label: 'College Event / Culturals', hint: 'Campus fests, symposiums & high-volume stalls' },
+  { value: 'Others', label: 'Others', hint: 'Tell us more about your occasion below' },
 ];
 
 const MARQUEE_ITEMS = [
@@ -42,7 +41,16 @@ const MARQUEE_ITEMS = [
 const INPUT_CLASS =
   'w-full rounded-2xl border border-[#EAD6BA] bg-[#FFF8EE] py-3 pl-10 pr-4 text-sm font-semibold text-[#4E230B] placeholder:font-medium placeholder:text-[#9C765A] transition-all hover:border-[#1A66FF]/50 hover:bg-white focus:border-[#1A66FF] focus:bg-white focus:ring-4 focus:ring-[#1A66FF]/12 focus:outline-none';
 
+function getLocalTodayIso(): string {
+  const now = new Date();
+  const y = now.getFullYear();
+  const m = String(now.getMonth() + 1).padStart(2, '0');
+  const d = String(now.getDate()).padStart(2, '0');
+  return `${y}-${m}-${d}`;
+}
+
 export const PageEvents: React.FC<PageEventsProps> = ({ onNavigate }) => {
+  const todayIso = getLocalTodayIso();
   const [name, setName] = useState('');
   const [phone, setPhone] = useState('');
   const [eventDate, setEventDate] = useState('');
@@ -62,8 +70,12 @@ export const PageEvents: React.FC<PageEventsProps> = ({ onNavigate }) => {
       setErrorMsg('Please fill in all required fields marked with *.');
       return;
     }
+    if (eventDate < getLocalTodayIso()) {
+      setErrorMsg('Please choose today or an upcoming future date for your event.');
+      return;
+    }
     if (!agreed) {
-      setErrorMsg('Please agree to the Terms of Service & Privacy Policy checkbox.');
+      setErrorMsg('Please agree to the Terms of Service & Privacy Policy checkbox before submitting.');
       return;
     }
     setErrorMsg(null);
@@ -296,6 +308,7 @@ export const PageEvents: React.FC<PageEventsProps> = ({ onNavigate }) => {
                           id="ev-date"
                           type="date"
                           required
+                          min={todayIso}
                           value={eventDate}
                           onChange={(e) => setEventDate(e.target.value)}
                           className={`${INPUT_CLASS} ${!eventDate ? 'text-[#9C765A]' : 'text-[#4E230B]'}`}
@@ -354,9 +367,23 @@ export const PageEvents: React.FC<PageEventsProps> = ({ onNavigate }) => {
 
                   <CustomCheckbox
                     checked={agreed}
-                    onChange={setAgreed}
+                    onChange={(val) => {
+                      setAgreed(val);
+                      if (val && errorMsg?.toLowerCase().includes('terms')) {
+                        setErrorMsg(null);
+                      }
+                    }}
                     label="You agree to our Terms of Service and that you have read our Privacy Policy for event catering enquiries."
                   />
+
+                  {errorMsg && (
+                    <div
+                      role="alert"
+                      className="rounded-2xl border border-rose-200 bg-rose-50 px-4 py-2.5 text-xs font-bold text-rose-700"
+                    >
+                      {errorMsg}
+                    </div>
+                  )}
 
                   <div className="pt-2 text-center">
                     <button

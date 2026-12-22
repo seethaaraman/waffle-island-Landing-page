@@ -102,7 +102,7 @@ export const SelectDropdown: React.FC<SelectDropdownProps> = ({
           id={listboxId}
           role="listbox"
           aria-labelledby={triggerId}
-          className="absolute left-0 right-0 z-40 mt-2 max-h-60 overflow-y-auto rounded-2xl border border-[#EAD6BA] bg-[#FFFDF9] p-1.5 shadow-[0_18px_40px_rgba(78,35,11,0.14)]"
+          className="absolute left-0 right-0 z-40 mt-2 max-h-96 overflow-y-auto rounded-2xl border border-[#EAD6BA] bg-[#FFFDF9] p-1.5 shadow-[0_18px_40px_rgba(78,35,11,0.14)]"
         >
           {normalized.map((opt) => {
             const isSelected = opt.value === value;

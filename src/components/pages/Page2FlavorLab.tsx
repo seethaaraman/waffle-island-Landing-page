@@ -4,9 +4,11 @@ import {
   Check,
   ChefHat,
   Clock,
+  ExternalLink,
   Leaf,
   MapPin,
   Search,
+  ShoppingBag,
   UtensilsCrossed,
   X,
 } from 'lucide-react';
@@ -15,6 +17,7 @@ import type { PageId } from '../SiteHeader';
 import {
   MENU_CATEGORIES,
   MENU_ITEMS,
+  OUTLETS,
   type MenuCategory,
   type MenuItem,
 } from '../../data/waffleData';
@@ -25,14 +28,19 @@ interface Page2FlavorLabProps {
 }
 
 const CATEGORY_BLURBS: Record<MenuCategory | 'All', string> = {
-  All: 'Every freshly baked Belgian waffle, mini pancake tray, waffle sundae jar, and warm fudge brownie crafted across Pondicherry.',
+  All: 'All 85 freshly prepared Belgian waffles, mini pancakes, waffle sundaes, brownies, milkshakes, thickshakes, mojitos, tartor tots & waffle cakes.',
   Waffles: 'Crisp-outside, tender-inside Belgian waffles across Classic, Chocolate, Red Velvet, Fruit, Activated Charcoal & Signature batters.',
   'Mini Pancakes': 'Warm bite-sized mini pancake trays glazed to order—ideal for sharing around the table.',
-  'Waffle Sundaes': 'Hot crispy waffle pieces paired with cold ice cream scoops, fudge drizzle & crunchy toppings in Waffle Island jars.',
+  'Waffle Sundaes': 'Hot crispy waffle & brownie pieces paired with cold ice cream scoops & Belgian fudge in Waffle Island jars.',
   Brownies: 'Warm, dense dark-cocoa fudge brownies finished with Belgian chocolate, Nutella, Oreo, or Lotus Biscoff.',
+  Milkshakes: 'Chilled, smooth milkshakes spun fresh with Belgian chocolate, Nutella, Lotus Biscoff, Oreo & tropical fruit.',
+  Thickshakes: 'Ultra-thick spoonable Belgian chocolate, brownie, Nutella, Oreo & fruit thickshakes blended with ice cream.',
+  Mojitos: 'Refreshing chilled Virgin Mojito, coastal Blue Mojito, and zesty Lemon Ice Tea coolers.',
+  'Tartor Tots': 'Crispy hot savory potato tots tossed in zesty Peri Peri or smoky BBQ seasoning.',
+  'Waffle Cakes': 'Full celebration-sized layered waffle cakes in Red Velvet, Kit Kat, and Death By Chocolate.',
 };
 
-const QUICK_SEARCH_CHIPS = ['Nutella', 'Biscoff', 'Oreo', 'Red Velvet', 'Charcoal', 'KitKat'];
+const QUICK_SEARCH_CHIPS = ['Nutella', 'Biscoff', 'Oreo', 'Thickshake', 'Mojito', 'Tots'];
 
 export const Page2FlavorLab: React.FC<Page2FlavorLabProps> = ({
   onNavigate,
@@ -93,7 +101,7 @@ export const Page2FlavorLab: React.FC<Page2FlavorLabProps> = ({
             <div>
               <div className="flex flex-wrap items-center gap-2">
                 <span className="inline-flex items-center gap-1.5 rounded-full bg-[#EFF6FF] border border-[#BFDBFE] px-3.5 py-1 text-xs font-extrabold uppercase tracking-wider text-[#1A66FF]">
-                  <UtensilsCrossed className="h-3.5 w-3.5 text-[#1A66FF]" /> Waffle Island Kitchen Menu &bull; 67 Creations
+                  <UtensilsCrossed className="h-3.5 w-3.5 text-[#1A66FF]" /> Waffle Island Kitchen Menu &bull; 85 Creations
                 </span>
                 <span className="inline-flex items-center gap-1 rounded-full bg-[#FFF4E0] border border-[#EAD6BA] px-3 py-1 text-[11px] font-bold text-[#4E230B]">
                   <Leaf className="h-3 w-3 text-[#1A66FF]" aria-hidden="true" />
@@ -118,7 +126,7 @@ export const Page2FlavorLab: React.FC<Page2FlavorLabProps> = ({
                   aria-hidden="true"
                 />
                 <input
-                  type="search"
+                  type="text"
                   value={searchQuery}
                   onChange={(e) => setSearchQuery(e.target.value)}
                   placeholder="Search Nutella, Biscoff, Charcoal..."
@@ -130,7 +138,7 @@ export const Page2FlavorLab: React.FC<Page2FlavorLabProps> = ({
                     type="button"
                     onClick={() => setSearchQuery('')}
                     aria-label="Clear search"
-                    className="absolute right-3 top-1/2 -translate-y-1/2 rounded-full p-1 text-[#8A5A3C] hover:bg-[#F4E3CC] hover:text-[#4E230B]"
+                    className="absolute right-2.5 top-1/2 -translate-y-1/2 cursor-pointer rounded-full p-1 text-[#8A5A3C] hover:bg-[#F4E3CC] hover:text-[#4E230B]"
                   >
                     <X className="h-3.5 w-3.5" />
                   </button>
@@ -164,12 +172,12 @@ export const Page2FlavorLab: React.FC<Page2FlavorLabProps> = ({
             </div>
           </div>
 
-          {/* Single-row Horizontally Scrollable Accessible Tab Bar */}
+          {/* Responsive Wrapping Accessible Category Tab Bar (Zero Right-Edge Clipping) */}
           <div className="mt-7 border-b border-[#EAD6BA]/80">
             <div
               role="tablist"
               aria-label="Waffle Island menu categories"
-              className="tabs-scroll flex flex-nowrap items-center gap-2 overflow-x-auto pb-3"
+              className="flex flex-wrap items-center gap-2 pb-4"
             >
               {MENU_CATEGORIES.map((cat) => {
                 const active = selectedTab === cat.id;
@@ -184,7 +192,7 @@ export const Page2FlavorLab: React.FC<Page2FlavorLabProps> = ({
                     type="button"
                     aria-selected={active}
                     onClick={() => handleSelectTab(cat.id)}
-                    className={`relative flex-none cursor-pointer whitespace-nowrap rounded-full px-4 py-2 text-xs font-extrabold transition sm:text-sm ${
+                    className={`relative flex-none cursor-pointer whitespace-nowrap rounded-full px-3.5 py-2 text-xs font-extrabold transition sm:text-sm ${
                       active
                         ? 'bg-[#1A66FF] text-white shadow-[0_6px_16px_rgba(26,102,255,0.24)]'
                         : 'border border-[#EAD6BA] bg-[#FFF8EE] text-[#6B3A1F] hover:border-[#1A66FF]/50 hover:bg-white hover:text-[#4E230B]'
@@ -274,7 +282,7 @@ export const Page2FlavorLab: React.FC<Page2FlavorLabProps> = ({
             }}
             className="btn-tactile mt-4 cursor-pointer rounded-full bg-[#1A66FF] px-5 py-2.5 text-sm font-bold text-white shadow-sm"
           >
-            Show Full 67-Item Menu
+            Show Full 85-Item Menu
           </button>
         </div>
       ) : (
@@ -285,12 +293,12 @@ export const Page2FlavorLab: React.FC<Page2FlavorLabProps> = ({
                 onClick={() => onInspectFlavor(item)}
                 className="group flex h-full cursor-pointer flex-col overflow-hidden rounded-3xl border border-[#EAD6BA]/85 bg-[#FFFDF9] shadow-[0_8px_24px_rgba(78,35,11,0.05)] transition hover:-translate-y-1 hover:border-[#1A66FF]/50 hover:shadow-[0_18px_36px_rgba(78,35,11,0.1)]"
               >
-                <div className="relative aspect-[4/3] overflow-hidden bg-gradient-to-br from-[#FFF4E2] via-[#FFF8EE] to-[#EFF6FF]">
+                <div className="relative aspect-square overflow-hidden bg-gradient-to-br from-[#FFF4E2] via-[#FFF8EE] to-[#EFF6FF]">
                   {item.image ? (
                     <img
                       src={item.image}
                       alt={item.name}
-                      className="h-full w-full object-cover transition duration-500 group-hover:scale-105"
+                      className="h-full w-full object-contain transition duration-500 group-hover:scale-105"
                     />
                   ) : (
                     <div className="flex h-full w-full flex-col items-center justify-center gap-2 p-4 text-center">
@@ -355,39 +363,60 @@ export const Page2FlavorLab: React.FC<Page2FlavorLabProps> = ({
         </div>
       )}
 
-      {/* Outlets & Community CTA */}
+      {/* Outlets & Swiggy Order CTA */}
       <Reveal delay={100}>
-        <div className="mt-10 flex flex-col items-center justify-between gap-5 rounded-[2rem] border border-[#EAD6BA] bg-gradient-to-r from-[#4E230B] via-[#5F2C0F] to-[#1A66FF] p-7 text-white shadow-[0_18px_40px_rgba(78,35,11,0.18)] sm:flex-row sm:px-10">
-          <div className="flex items-center gap-4">
-            <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-[#F59E0B] text-white shadow-md">
-              <ChefHat className="h-6 w-6" />
+        <div className="mt-10 rounded-[2rem] border border-[#EAD6BA] bg-gradient-to-r from-[#4E230B] via-[#5F2C0F] to-[#1A66FF] p-7 text-white shadow-[0_18px_40px_rgba(78,35,11,0.18)] sm:px-10">
+          <div className="flex flex-col items-center justify-between gap-5 sm:flex-row">
+            <div className="flex items-center gap-4">
+              <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-[#F59E0B] text-white shadow-md">
+                <ChefHat className="h-6 w-6" />
+              </div>
+              <div>
+                <h3 className="font-[Fredoka] text-2xl font-bold">
+                  Craving these freshly baked flavours right now?
+                </h3>
+                <p className="text-sm font-medium text-[#FDE68A]">
+                  Baked hot to order daily from 11 AM to 11 PM across our 4 Pondicherry outlets.
+                </p>
+              </div>
             </div>
-            <div>
-              <h3 className="font-[Fredoka] text-2xl font-bold">
-                Craving these freshly baked flavours right now?
-              </h3>
-              <p className="text-sm font-medium text-[#FDE68A]">
-                Baked hot to order daily from 11 AM to 11 PM across our 4 Pondicherry outlets.
-              </p>
+
+            <div className="flex flex-wrap items-center gap-3 shrink-0">
+              <button
+                type="button"
+                onClick={() => onNavigate('community')}
+                className="btn-tactile inline-flex cursor-pointer items-center gap-2 rounded-full border border-white/30 bg-white/10 px-5 py-3 text-sm font-bold text-white hover:bg-white/20"
+              >
+                Read Guest Reviews
+              </button>
+              <button
+                type="button"
+                onClick={() => onNavigate('outlets')}
+                className="btn-tactile inline-flex cursor-pointer items-center gap-2 rounded-full bg-gradient-to-r from-[#FBBF24] to-[#F59E0B] px-6 py-3 text-sm font-extrabold text-white shadow-lg"
+              >
+                <MapPin className="h-4 w-4" aria-hidden="true" />
+                Find Outlets <ArrowRight className="h-4 w-4" />
+              </button>
             </div>
           </div>
 
-          <div className="flex flex-wrap items-center gap-3 shrink-0">
-            <button
-              type="button"
-              onClick={() => onNavigate('community')}
-              className="btn-tactile inline-flex cursor-pointer items-center gap-2 rounded-full border border-white/30 bg-white/10 px-5 py-3 text-sm font-bold text-white hover:bg-white/20"
-            >
-              Read Guest Reviews
-            </button>
-            <button
-              type="button"
-              onClick={() => onNavigate('outlets')}
-              className="btn-tactile inline-flex cursor-pointer items-center gap-2 rounded-full bg-gradient-to-r from-[#FBBF24] to-[#F59E0B] px-6 py-3 text-sm font-extrabold text-white shadow-lg"
-            >
-              <MapPin className="h-4 w-4" aria-hidden="true" />
-              Find Outlets <ArrowRight className="h-4 w-4" />
-            </button>
+          <div className="mt-5 flex flex-wrap items-center gap-2 border-t border-white/15 pt-4">
+            <span className="inline-flex items-center gap-1.5 text-xs font-extrabold uppercase tracking-wider text-[#FDE68A] mr-1">
+              <ShoppingBag className="h-3.5 w-3.5" aria-hidden="true" />
+              Order Online:
+            </span>
+            {OUTLETS.map((outlet) => (
+              <a
+                key={outlet.id}
+                href={outlet.swiggyUrl}
+                target="_blank"
+                rel="noreferrer"
+                className="inline-flex items-center gap-1.5 rounded-full border border-white/25 bg-[#1A66FF] px-3.5 py-1.5 text-xs font-extrabold text-white shadow-xs hover:brightness-110 transition"
+              >
+                <span>{outlet.name.replace(' Outlet', '').replace(' / MGMC (ECR)', ' (MGMC)')}</span>
+                <ExternalLink className="h-3 w-3" aria-hidden="true" />
+              </a>
+            ))}
           </div>
         </div>
       </Reveal>

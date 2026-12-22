@@ -4,12 +4,12 @@ import {
   Clock,
   Compass,
   ExternalLink,
-  Film,
   MapPin,
   Navigation,
   Phone,
   RotateCcw,
   Search,
+  ShoppingBag,
   Store,
 } from 'lucide-react';
 import type { PageId } from '../SiteHeader';
@@ -21,39 +21,6 @@ interface Page4OutletsProps {
   selectedOutletId?: string;
   onSelectOutlet?: (id: string) => void;
 }
-
-const FILMSTRIP_MOMENTS = [
-  {
-    id: 'f1',
-    title: 'Wow Nutella Batch',
-    caption: 'Fresh Nutella waffles pulled hot off the iron every evening',
-    image: '/assets/menu/waffle-20261219T182010Z-1-001/waffle/21.jpg',
-  },
-  {
-    id: 'f2',
-    title: 'Biscoff & Charcoal',
-    caption: 'Crispy charcoal Biscoff waffles at Kirumampakkam ECR',
-    image: '/assets/menu/waffle-20261219T182010Z-1-001/waffle/16.jpg',
-  },
-  {
-    id: 'f3',
-    title: 'Berry Mini Pancakes',
-    caption: 'Mission Street counter blueberry compote mini pancakes',
-    image: '/assets/menu/Pancakes-20261219T181908Z-1-001/Pancakes/20.jpg',
-  },
-  {
-    id: 'f4',
-    title: 'Oreo Sundae Jars',
-    caption: 'Late-night loaded Oreo waffle sundae jars on ECR Kottakuppam',
-    image: '/assets/menu/Sundaes-20261219T181950Z-1-001/Sundaes/7.jpg',
-  },
-  {
-    id: 'f5',
-    title: 'Biscoff Brownie',
-    caption: 'Warm lotus Biscoff fudge brownies plated fresh with friends',
-    image: '/assets/menu/Brownies-20261219T182109Z-1-001/Brownies/1.jpg',
-  },
-];
 
 const AREA_OPTIONS = [
   { value: 'all', label: 'All Pondicherry Areas', hint: 'Show all 4 Island outlets' },
@@ -81,12 +48,11 @@ const AREA_OPTIONS = [
 
 const STORE_STATS = [
   { value: '4', label: 'Pondicherry Outlets' },
-  { value: '67', label: 'Fresh Creations' },
+  { value: '85', label: 'Fresh Creations' },
   { value: '11 AM – 11 PM', label: 'Open Daily' },
 ];
 
 export const Page4Outlets: React.FC<Page4OutletsProps> = ({
-  onNavigate,
   selectedOutletId: controlledId,
   onSelectOutlet,
 }) => {
@@ -100,7 +66,6 @@ export const Page4Outlets: React.FC<Page4OutletsProps> = ({
   const [areaFilter, setAreaFilter] = useState<string>('all');
   const [searchTerm, setSearchTerm] = useState<string>('');
   const [showOverviewMap, setShowOverviewMap] = useState<boolean>(false);
-  const [activeMoment, setActiveMoment] = useState(FILMSTRIP_MOMENTS[0]);
 
   const filteredOutlets = useMemo(() => {
     const q = searchTerm.trim().toLowerCase();
@@ -235,11 +200,11 @@ export const Page4Outlets: React.FC<Page4OutletsProps> = ({
         </div>
       </div>
 
-      {/* Store Locator Split View: Left Scrollable Outlet List + Right Real Interactive Google Map */}
+      {/* Store Locator Split View: Equal-Height Left Outlet Panel + Right Real Interactive Google Map */}
       <div className="mt-6 grid grid-cols-1 gap-6 lg:grid-cols-12 lg:items-stretch">
-        {/* Left: Outlet Cards */}
-        <div className="lg:col-span-5 flex flex-col">
-          <div className="mb-2.5 flex items-center justify-between px-1">
+        {/* Left: Outlet Cards Container matching Right Map Box height */}
+        <div className="lg:col-span-5 flex flex-col rounded-3xl border border-[#EAD6BA] bg-[#FFFDF9] p-3.5 shadow-[0_12px_32px_rgba(78,35,11,0.08)] sm:p-4 lg:h-[620px]">
+          <div className="mb-3 flex flex-wrap items-center justify-between gap-2 rounded-2xl border border-[#EAD6BA]/80 bg-[#FFF8EE] px-4 py-2.5">
             <span className="text-xs font-extrabold uppercase tracking-wider text-[#6B3A1F]">
               {filteredOutlets.length}{' '}
               {filteredOutlets.length === 1 ? 'Outlet Found' : 'Outlets Found'}
@@ -250,7 +215,7 @@ export const Page4Outlets: React.FC<Page4OutletsProps> = ({
             </span>
           </div>
 
-          <div className="flex flex-1 flex-col gap-3 lg:max-h-[540px] lg:overflow-y-auto lg:pr-1.5">
+          <div className="flex flex-1 min-h-0 flex-col gap-3 lg:overflow-y-auto lg:pr-1.5">
             {filteredOutlets.length === 0 ? (
               <div className="flex flex-1 flex-col items-center justify-center rounded-3xl border border-[#EAD6BA] bg-[#FFFDF9] p-8 text-center">
                 <MapPin className="h-8 w-8 text-[#1A66FF]/60" aria-hidden="true" />
@@ -348,17 +313,31 @@ export const Page4Outlets: React.FC<Page4OutletsProps> = ({
                         </span>
                       </div>
 
-                      <a
-                        href={outlet.mapsUrl}
-                        target="_blank"
-                        rel="noreferrer"
-                        onClick={(e) => e.stopPropagation()}
-                        aria-label={`Get directions to ${outlet.name}`}
-                        className="inline-flex items-center gap-1.5 rounded-full bg-[#F59E0B] px-3 py-1 text-[11px] font-extrabold text-[#3A1907] shadow-xs hover:bg-[#1A66FF] hover:text-white transition-colors"
-                      >
-                        <Navigation className="h-3 w-3" aria-hidden="true" />
-                        Directions
-                      </a>
+                      <div className="flex flex-wrap items-center gap-2">
+                        <a
+                          href={outlet.swiggyUrl}
+                          target="_blank"
+                          rel="noreferrer"
+                          onClick={(e) => e.stopPropagation()}
+                          aria-label={`Order from ${outlet.name}`}
+                          className="inline-flex items-center gap-1.5 rounded-full bg-[#1A66FF] px-3 py-1 text-[11px] font-extrabold text-white shadow-xs hover:brightness-110 transition"
+                        >
+                          <ShoppingBag className="h-3 w-3" aria-hidden="true" />
+                          Order Now
+                        </a>
+
+                        <a
+                          href={outlet.mapsUrl}
+                          target="_blank"
+                          rel="noreferrer"
+                          onClick={(e) => e.stopPropagation()}
+                          aria-label={`Get directions to ${outlet.name}`}
+                          className="inline-flex items-center gap-1.5 rounded-full border border-[#EAD6BA] bg-[#FFF8EE] px-3 py-1 text-[11px] font-extrabold text-[#4E230B] shadow-xs hover:border-[#1A66FF] hover:bg-[#EFF6FF] hover:text-[#1A66FF] transition-colors"
+                        >
+                          <Navigation className="h-3 w-3" aria-hidden="true" />
+                          Directions
+                        </a>
+                      </div>
                     </div>
                   </div>
                 );
@@ -368,7 +347,7 @@ export const Page4Outlets: React.FC<Page4OutletsProps> = ({
         </div>
 
         {/* Right: Real Interactive Google Map */}
-        <div className="lg:col-span-7 flex flex-col rounded-3xl border border-[#EAD6BA] bg-[#FFFDF9] p-3.5 shadow-[0_12px_32px_rgba(78,35,11,0.08)] sm:p-4">
+        <div className="lg:col-span-7 flex flex-col rounded-3xl border border-[#EAD6BA] bg-[#FFFDF9] p-3.5 shadow-[0_12px_32px_rgba(78,35,11,0.08)] sm:p-4 lg:h-[620px]">
           {/* Map Header Toolbar */}
           <div className="mb-3 flex flex-wrap items-center justify-between gap-2 rounded-2xl border border-[#EAD6BA]/80 bg-[#FFF8EE] px-4 py-2.5">
             <div className="flex items-center gap-2.5 min-w-0">
@@ -413,7 +392,7 @@ export const Page4Outlets: React.FC<Page4OutletsProps> = ({
           </div>
 
           {/* Embedded Real Google Map */}
-          <div className="relative w-full h-[360px] sm:h-[440px] lg:flex-1 lg:min-h-[460px] overflow-hidden rounded-2xl border border-[#EAD6BA]/85 bg-[#EAF2FF]">
+          <div className="relative w-full h-[360px] sm:h-[440px] lg:h-auto lg:flex-1 lg:min-h-0 overflow-hidden rounded-2xl border border-[#EAD6BA]/85 bg-[#EAF2FF]">
             <iframe
               key={mapEmbedUrl}
               title={`Google Map for ${showOverviewMap ? 'Waffle Island Pondicherry' : activeOutlet.name}`}
@@ -446,13 +425,25 @@ export const Page4Outlets: React.FC<Page4OutletsProps> = ({
               })}
             </div>
 
-            <a
-              href={`tel:${activeOutlet.phone.replace(/\s+/g, '')}`}
-              className="inline-flex items-center gap-1.5 rounded-full border border-[#EAD6BA] bg-[#FFF8EE] px-3.5 py-1.5 text-xs font-bold text-[#4E230B] hover:border-[#1A66FF] hover:text-[#1A66FF] transition-colors"
-            >
-              <Phone className="h-3.5 w-3.5 text-[#1A66FF]" aria-hidden="true" />
-              Call {activeOutlet.name}
-            </a>
+            <div className="flex flex-wrap items-center gap-2">
+              <a
+                href={activeOutlet.swiggyUrl}
+                target="_blank"
+                rel="noreferrer"
+                className="inline-flex items-center gap-1.5 rounded-full bg-[#1A66FF] px-3.5 py-1.5 text-xs font-extrabold text-white shadow-xs hover:brightness-110 transition"
+              >
+                <ShoppingBag className="h-3.5 w-3.5" aria-hidden="true" />
+                Order Now
+              </a>
+
+              <a
+                href={`tel:${activeOutlet.phone.replace(/\s+/g, '')}`}
+                className="inline-flex items-center gap-1.5 rounded-full border border-[#EAD6BA] bg-[#FFF8EE] px-3.5 py-1.5 text-xs font-bold text-[#4E230B] hover:border-[#1A66FF] hover:text-[#1A66FF] transition-colors"
+              >
+                <Phone className="h-3.5 w-3.5 text-[#1A66FF]" aria-hidden="true" />
+                Call {activeOutlet.name}
+              </a>
+            </div>
           </div>
         </div>
       </div>
@@ -473,91 +464,6 @@ export const Page4Outlets: React.FC<Page4OutletsProps> = ({
               </span>
             </div>
           ))}
-        </div>
-      </section>
-
-      {/* Compact Cafe Vibes & Moments Filmstrip */}
-      <section aria-labelledby="cafe-vibes-heading" className="mt-8">
-        <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
-          <div className="flex items-center gap-2">
-            <Film className="h-4 w-4 text-[#1A66FF]" aria-hidden="true" />
-            <h2 id="cafe-vibes-heading" className="font-[Fredoka] text-xl font-bold text-[#4E230B]">
-              Cafe Vibes &amp; Moments
-            </h2>
-          </div>
-          <span className="text-xs font-bold text-[#1A66FF]">Click any film frame to preview</span>
-        </div>
-
-        <div className="rounded-3xl bg-[#3A1907] p-4 text-white shadow-lg">
-          <div className="grid grid-cols-1 items-center gap-4 lg:grid-cols-12">
-            <div className="lg:col-span-8 grid grid-cols-2 gap-2.5 sm:grid-cols-5">
-              {FILMSTRIP_MOMENTS.map((moment) => {
-                const isActive = activeMoment.id === moment.id;
-                return (
-                  <button
-                    key={moment.id}
-                    type="button"
-                    onClick={() => setActiveMoment(moment)}
-                    className={`group relative overflow-hidden rounded-xl border-2 bg-white p-1 transition-all cursor-pointer ${
-                      isActive
-                        ? 'border-[#F59E0B] scale-[1.02]'
-                        : 'border-transparent opacity-75 hover:opacity-100'
-                    }`}
-                  >
-                    {moment.image ? (
-                      <img
-                        src={moment.image}
-                        alt={moment.title}
-                        className="h-20 w-full rounded-lg object-cover"
-                      />
-                    ) : (
-                      <div className="flex h-20 w-full items-center justify-center rounded-lg bg-[#FFF4E2] text-[#1A66FF]">
-                        <Film className="h-5 w-5" aria-hidden="true" />
-                      </div>
-                    )}
-                    <span className="mt-1 block truncate text-[10px] font-bold text-[#4E230B]">
-                      {moment.title}
-                    </span>
-                  </button>
-                );
-              })}
-            </div>
-
-            <div className="lg:col-span-4">
-              <div className="rounded-2xl bg-[#FFFDF9] p-3.5 text-[#4E230B] shadow-md">
-                <div className="flex items-center gap-3">
-                  {activeMoment.image ? (
-                    <img
-                      src={activeMoment.image}
-                      alt={activeMoment.title}
-                      className="h-18 w-18 shrink-0 rounded-xl object-cover bg-[#FFF4E2]"
-                    />
-                  ) : (
-                    <div className="flex h-18 w-18 shrink-0 items-center justify-center rounded-xl bg-[#EFF6FF] text-[#1A66FF]">
-                      <Film className="h-6 w-6" aria-hidden="true" />
-                    </div>
-                  )}
-                  <div>
-                    <span className="font-mono text-[10px] font-bold uppercase tracking-widest text-[#1A66FF]">
-                      Fresh Waffles, Great Vibes
-                    </span>
-                    <h3 className="font-[Fredoka] text-base font-bold">{activeMoment.title}</h3>
-                    <p className="mt-0.5 text-xs text-[#6B3A1F]">{activeMoment.caption}</p>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <div className="mt-5 text-center">
-          <button
-            type="button"
-            onClick={() => onNavigate('community')}
-            className="text-xs font-bold text-[#1A66FF] hover:underline cursor-pointer sm:text-sm"
-          >
-            See what our guests are saying in Island Community &rarr;
-          </button>
         </div>
       </section>
     </div>
