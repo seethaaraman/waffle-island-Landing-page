@@ -213,7 +213,7 @@ export const Page1Home: React.FC<Page1HomeProps> = ({
   }, [carouselPaused, carouselInView]);
 
   const heroSignatureItem =
-    FLAVOR_LAB_ITEMS.find((i) => i.id === 'sig-wow-nutella') ??
+    FLAVOR_LAB_ITEMS.find((i) => i.id === 'sig-celebrate-ferrero') ??
     SIGNATURE_CAROUSEL_ITEMS[0].item;
 
   const homeOutlets = [
@@ -250,23 +250,62 @@ export const Page1Home: React.FC<Page1HomeProps> = ({
       {/* =========================================================
           SECTION 1: Tropical Pondicherry Coastal Hero Banner
           ========================================================= */}
-      <section className="relative w-full overflow-hidden bg-gradient-to-b from-[#CBEFFF] via-[#E6F7FF] to-[#FFF8EE] min-h-[600px] lg:min-h-[660px] flex items-center">
+      <section className="relative w-full overflow-hidden bg-gradient-to-b from-[#BDE9FF] via-[#E1F5FF] to-[#FFF8EE] min-h-[600px] lg:min-h-[660px] flex items-center">
+        {/* Sunlit Upper-Right Warm Glow + Coastal Sky Atmosphere */}
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute -top-24 right-[-6%] h-[520px] w-[520px] rounded-full bg-gradient-to-br from-[#FDE68A]/55 via-[#FED7AA]/30 to-transparent blur-3xl wi-glow-pulse"
+        />
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute bottom-[-10%] right-[12%] h-[380px] w-[480px] rounded-full bg-gradient-to-tr from-[#38BDF8]/25 via-[#93C5FD]/25 to-transparent blur-3xl wi-glow-pulse-delayed"
+        />
+
+        {/* Subtle Belgian Waffle-Grid Texture Across Right Hero Sky */}
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0 opacity-[0.14]"
+          style={{
+            backgroundImage:
+              'linear-gradient(135deg, rgba(166,102,42,0.22) 1px, transparent 1px), linear-gradient(45deg, rgba(166,102,42,0.22) 1px, transparent 1px)',
+            backgroundSize: '36px 36px',
+            maskImage:
+              'radial-gradient(ellipse 70% 80% at 75% 48%, rgba(0,0,0,0.95) 0%, rgba(0,0,0,0.35) 55%, transparent 85%)',
+            WebkitMaskImage:
+              'radial-gradient(ellipse 70% 80% at 75% 48%, rgba(0,0,0,0.95) 0%, rgba(0,0,0,0.35) 55%, transparent 85%)',
+          }}
+        />
+
         {/* Soft Left-to-Right Sky-Cream Scrim for Crisp Headline Contrast */}
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute inset-0 bg-gradient-to-r from-[#E6F6FF]/95 via-[#EBF9FF]/75 to-transparent lg:via-[#EBF9FF]/50"
+          className="pointer-events-none absolute inset-0 bg-gradient-to-r from-[#E6F6FF]/95 via-[#EBF9FF]/70 to-transparent lg:via-[#EBF9FF]/40"
         />
 
-        {/* Decorative Top-Left Coastal Silhouette */}
+        {/* Decorative Top-Left & Top-Right Tropical Palm Silhouettes */}
         <div className="pointer-events-none absolute -top-4 -left-4 h-36 w-36 sm:h-48 sm:w-48 opacity-20">
           {PALM_CORNER_SVG}
         </div>
+        <div className="pointer-events-none absolute -top-2 -right-4 h-40 w-40 sm:h-56 sm:w-56 -scale-x-100 opacity-18">
+          {PALM_CORNER_SVG}
+        </div>
 
-        {/* Soft Fade Into Cream Section */}
-        <div
+        {/* Soft Layered Coastal Wave Ribbon Into Cream Section */}
+        <svg
           aria-hidden="true"
-          className="pointer-events-none absolute inset-x-0 bottom-0 h-16 bg-gradient-to-b from-transparent to-[#FFF8EE]"
-        />
+          viewBox="0 0 1440 120"
+          preserveAspectRatio="none"
+          className="pointer-events-none absolute inset-x-0 bottom-0 h-20 w-full sm:h-24"
+        >
+          <path
+            d="M0,48 C280,108 560,8 920,64 C1160,102 1320,42 1440,54 L1440,120 L0,120 Z"
+            fill="rgba(125, 211, 252, 0.22)"
+          />
+          <path
+            d="M0,74 C340,24 680,114 1060,68 C1260,44 1360,72 1440,66 L1440,120 L0,120 Z"
+            fill="#FFF8EE"
+          />
+        </svg>
 
         {/* Subtle Animated Marquee Ribbon Across Top of Hero */}
         <div
@@ -297,9 +336,9 @@ export const Page1Home: React.FC<Page1HomeProps> = ({
           </div>
         </div>
 
-        <div className="relative z-10 mx-auto grid w-full max-w-[1440px] grid-cols-1 items-center gap-8 px-5 pt-16 pb-14 sm:px-8 lg:grid-cols-12 lg:gap-6 lg:px-12 lg:pt-18 lg:pb-16">
+        <div className="relative z-10 mx-auto grid w-full max-w-[1440px] grid-cols-1 items-center gap-8 px-5 pt-16 pb-14 sm:px-8 lg:grid-cols-12 lg:gap-8 lg:px-12 lg:pt-18 lg:pb-16">
           {/* Left Hero Copy Column */}
-          <div className="lg:col-span-6 space-y-5">
+          <div className="lg:col-span-6 xl:col-span-5 space-y-5">
             <div className="in-fade flex flex-wrap items-center gap-2">
               <span className="inline-flex items-center gap-1.5 rounded-full border border-[#BFDBFE] bg-[#EFF6FF]/95 px-3 py-1 text-[11px] font-extrabold tracking-[0.14em] uppercase text-[#1A66FF] shadow-xs">
                 <Leaf className="h-3.5 w-3.5" aria-hidden="true" />
@@ -408,8 +447,8 @@ export const Page1Home: React.FC<Page1HomeProps> = ({
             </div>
           </div>
 
-          {/* Right Hero Animated Real-Photo Signature Showcase */}
-          <div className="lg:col-span-6 relative flex items-center justify-center lg:justify-end">
+          {/* Right Hero Animated Video Showcase */}
+          <div className="lg:col-span-6 xl:col-span-7 relative flex items-center justify-center lg:justify-end">
             <HeroIslandScene
               onInspectSignature={(item) => onInspectFlavor(item ?? heroSignatureItem)}
               onVisitOutlets={() => onNavigate('outlets')}

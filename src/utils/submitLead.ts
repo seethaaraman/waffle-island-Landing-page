@@ -13,13 +13,10 @@ export interface FranchiseLeadPayload {
   formType: 'franchise';
   fullName: string;
   phone: string;
-  whatsappNumber?: string;
   email: string;
   currentCity: string;
   state: string;
   targetCity: string;
-  propertyStatus?: string;
-  storeFormat?: string;
   botField?: string;
 }
 
@@ -46,12 +43,9 @@ export function buildWhatsAppUrl(payload: LeadPayload): string {
           'Hi Waffle Island Team! I submitted a Franchise enquiry:',
           `• Full Name: ${payload.fullName}`,
           `• Mobile Number: ${payload.phone}`,
-          payload.whatsappNumber ? `• WhatsApp Number: ${payload.whatsappNumber}` : '',
           `• Email Address: ${payload.email}`,
           `• City & State: ${payload.currentCity}, ${payload.state}`,
           `• Preferred Franchise Location: ${payload.targetCity}`,
-          payload.propertyStatus ? `• Own Commercial Space: ${payload.propertyStatus}` : '',
-          payload.storeFormat ? `• Expected Investment Budget: ${payload.storeFormat}` : '',
         ];
 
   const message = lines.filter(Boolean).join('\n');
