@@ -127,7 +127,7 @@ export const PageEvents: React.FC<PageEventsProps> = ({ onNavigate }) => {
               <img
                 src="/assets/menu/waffle-20261219T182010Z-1-001/waffle/14.jpg"
                 alt="Celebrate With Ferrero waffle crafted fresh for events"
-                className="h-72 w-full object-cover sm:h-88 transition-transform duration-500 group-hover:scale-105"
+                className="h-76 w-full object-cover sm:h-92 transition-transform duration-500 group-hover:scale-105"
               />
               <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-[#3A1907]/85 via-[#3A1907]/45 to-transparent p-5 text-white">
                 <span className="inline-flex items-center gap-1.5 rounded-full bg-[#1A66FF] px-3 py-0.5 text-[10px] font-bold uppercase tracking-wider">
@@ -143,7 +143,7 @@ export const PageEvents: React.FC<PageEventsProps> = ({ onNavigate }) => {
               <img
                 src="/assets/menu/Sundaes-20261219T181950Z-1-001/Sundaes/4.jpg"
                 alt="Waffle Island signature sundae jars with chocolate drizzle and roasted almonds"
-                className="h-72 w-full object-cover sm:h-88 transition-transform duration-500 group-hover:scale-105"
+                className="h-76 w-full object-cover object-top sm:h-92 transition-transform duration-500 group-hover:scale-105"
               />
               <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-[#3A1907]/85 via-[#3A1907]/45 to-transparent p-5 text-white">
                 <span className="inline-flex items-center gap-1.5 rounded-full bg-[#F59E0B] px-3 py-0.5 text-[10px] font-bold uppercase tracking-wider">
@@ -249,14 +249,6 @@ export const PageEvents: React.FC<PageEventsProps> = ({ onNavigate }) => {
                     aria-hidden="true"
                     className="hidden"
                   />
-                  {errorMsg && (
-                    <div
-                      role="alert"
-                      className="rounded-2xl border border-rose-200 bg-rose-50 px-4 py-2.5 text-xs font-bold text-rose-700"
-                    >
-                      {errorMsg}
-                    </div>
-                  )}
 
                   <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
                     <div>

@@ -397,15 +397,6 @@ export const PageFranchise: React.FC<PageFranchiseProps> = ({ onNavigate }) => {
                   className="hidden"
                 />
 
-                {errorMsg && (
-                  <div
-                    role="alert"
-                    className="rounded-2xl border border-rose-200 bg-rose-50 px-4 py-2.5 text-xs font-bold text-rose-700"
-                  >
-                    {errorMsg}
-                  </div>
-                )}
-
                 {/* 1. Personal Details */}
                 <div className="space-y-4">
                   <div className="flex items-center gap-2 border-b border-[#F4E3CC] pb-2">

@@ -194,18 +194,18 @@ const ReviewCarousel: React.FC<ReviewCarouselProps> = ({
 
       <div
         ref={trackRef}
-        className="tabs-scroll flex snap-x snap-mandatory gap-4 overflow-x-auto pb-2 pt-1 scroll-smooth"
+        className="tabs-scroll flex snap-x snap-mandatory gap-4 overflow-x-auto px-1 pt-2 pb-4 scroll-smooth"
       >
         {reviews.map((rev, idx) => {
           const isSelected = idx === activeIdx;
           return (
             <article
               key={rev.id}
-              onClick={() => setActiveIdx(idx)}
-              className={`flex w-[84vw] max-w-[360px] shrink-0 snap-start cursor-pointer flex-col justify-between rounded-2xl border bg-[#FFFDF9] p-5 transition-all duration-200 sm:w-[335px] lg:w-[355px] ${
+              onClick={() => selectSlide(idx)}
+              className={`flex w-[calc(100%-0.5rem)] shrink-0 snap-center cursor-pointer flex-col justify-between rounded-2xl border bg-[#FFFDF9] p-4 sm:p-5 transition-all duration-200 sm:w-[335px] sm:snap-start lg:w-[355px] ${
                 isSelected
-                  ? 'border-[#1A66FF] ring-2 ring-[#1A66FF]/12 shadow-[0_12px_28px_rgba(26,102,255,0.12)]'
-                  : 'border-[#EAD6BA] shadow-[0_6px_18px_rgba(78,35,11,0.05)] hover:border-[#1A66FF]/45'
+                  ? 'border-[#1A66FF] ring-2 ring-[#1A66FF]/15 shadow-[0_10px_24px_rgba(26,102,255,0.12)]'
+                  : 'border-[#EAD6BA] shadow-[0_6px_16px_rgba(78,35,11,0.05)] hover:border-[#1A66FF]/45'
               }`}
             >
               <div>
@@ -236,7 +236,7 @@ const ReviewCarousel: React.FC<ReviewCarouselProps> = ({
                 </p>
               </div>
 
-              <div className="mt-4 flex items-center justify-between gap-2 border-t border-[#F4E3CC] pt-3">
+              <div className="mt-4 flex flex-wrap items-center justify-between gap-2 border-t border-[#F4E3CC] pt-3">
                 <div className="flex items-center gap-2.5 min-w-0">
                   {rev.authorPhotoUri ? (
                     <img
@@ -289,7 +289,7 @@ const ReviewCarousel: React.FC<ReviewCarouselProps> = ({
             href={trailingActionCard.href}
             target="_blank"
             rel="noreferrer"
-            className="flex w-[80vw] max-w-[320px] shrink-0 snap-start flex-col justify-between rounded-2xl border border-dashed border-[#1A66FF]/40 bg-gradient-to-br from-[#EFF6FF] via-[#FFFDF9] to-[#FFF4E0] p-5 transition-all hover:border-[#1A66FF] hover:shadow-md sm:w-[295px]"
+            className="flex w-[calc(100%-0.5rem)] shrink-0 snap-center flex-col justify-between rounded-2xl border border-dashed border-[#1A66FF]/40 bg-gradient-to-br from-[#EFF6FF] via-[#FFFDF9] to-[#FFF4E0] p-4 sm:p-5 transition-all hover:border-[#1A66FF] hover:shadow-md sm:w-[295px] sm:snap-start"
           >
             <div>
               <span className="inline-flex items-center gap-1 rounded-full bg-white px-2.5 py-1 text-[10px] font-extrabold uppercase tracking-wider text-[#1A66FF] shadow-xs">

@@ -54,6 +54,6 @@ All website code (`Events` & `Franchise` forms, `/api/submit-lead` rate limiting
    {"status":"Waffle Island Lead Webhook active"}
    ```
 2. **Events test:** Open `#/events`, fill and submit 1 enquiry → verify a new row appears in the **`Events`** tab of your Google Sheet and 1 email arrives in your Gmail.
-3. **Franchise test:** Open `#/franchise`, complete Steps 1–4 and submit → verify a new row appears in the **`Franchise`** tab and 1 email arrives in your Gmail (clicking **Reply** addresses the applicant).
+3. **Franchise test:** Open `#/franchise`, fill the 6 required fields, check the consent box, and submit → verify a new row appears in the **`Franchise`** tab and 1 email arrives in your Gmail (clicking **Reply** addresses the applicant).
 4. **WhatsApp check:** Click **`Send on WhatsApp`** on the confirmation card → verify WhatsApp opens to `+91 96008 31634` with the details pre-filled.
 5. **2-per-IP limit test:** Clear browser `localStorage` (or open Incognito) on the same Wi-Fi/device and try submitting a **3rd** form → verify it blocks with the 2-per-IP limit message and does **not** add a 3rd row or email.
